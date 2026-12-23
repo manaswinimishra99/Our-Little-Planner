@@ -1,7 +1,4 @@
-Our Little Planner - update from v1.0.10 to v1.0.11
+Our Little Planner - v1.0.12
 
-Life planner + Weekend gratitude.
-
-1. Upload every file in this folder to the repo root, replacing the old ones. 9 are new: habits, journal, goals, board, life, gratitude, vault, lifepure and uikit.
-2. UPDATE BOTH PHONES before using the new parts: reload the app on each phone after uploading.
-3. Open More > Life planner or More > Weekend gratitude.
+Upload these 6 files to the repo root, replacing the old ones, then reload the app.
+More: Life planner and Weekend gratitude are now two icon tiles side by side.

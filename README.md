@@ -48,7 +48,7 @@ Everything sits in ONE flat folder (no sub-folders) so uploading from a phone is
 ## Updating the app
 
 1. Upload the changed files to the repository (the same names replace the old ones).
-2. **Bump the version in two places, together:** `APP_VERSION` in `config.js` and `CACHE` in `sw.js` (for example `1.0.11` and `olp-1.0.11`). Add a line to `CHANGELOG.md`.
+2. **Bump the version in two places, together:** `APP_VERSION` in `config.js` and `CACHE` in `sw.js` (for example `1.0.12` and `olp-1.0.12`). Add a line to `CHANGELOG.md`.
 3. On each phone, close the app fully and open it. The app notices the new version, reloads once by itself, and then shows the new look. If something still looks old, close it fully and open it once more.
 
 ## Backups

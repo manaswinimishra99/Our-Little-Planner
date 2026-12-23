@@ -2,6 +2,9 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.12
+- More: Life planner and Weekend gratitude are now two icon tiles side by side with just the name underneath, instead of link-style rows.
+
 ## 1.0.11
 - **Life planner** (More, then Life planner): Habits (daily ticks per person or shared, streaks, a 7-day strip), Journal and mood (one entry per person per day, both visible), Goals (steps and a progress bar) and a Vision board (photos shrunk to about 360 px, up to 12, plus up to 20 notes of words). Everything is shared between you both.
 - **Weekend gratitude** (More, then Weekend gratitude): write one note per person per weekend. Notes are scrambled and sealed, and open together on the reveal date (default 31 December, changeable). It is a sealed envelope, not a bank vault.
