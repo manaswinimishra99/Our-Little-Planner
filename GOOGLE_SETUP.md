@@ -54,9 +54,15 @@ Either:
 - **The permission is the full Drive scope** (`.../auth/drive`), not the narrower "files created by this app" one. That is needed so a file made by one Google account can be opened by the other. The app only ever looks for the file named `our-planner-data.json`.
 - **Leaving.** To stop sharing, open the file in Drive and remove your partner, or press **Sign out** in More. You can also remove the app at <https://myaccount.google.com/permissions>.
 
-## Planned add-on: Google Calendar import
+## Google Calendar import (optional)
 
-Later we plan an "Import from Google Calendar" button that reads the Birthdays calendar and any calendar you choose, shows a tick-list, and adds only what you confirm as special dates. When that arrives you will also enable the **Google Calendar API** in this same project (Library, then Google Calendar API, then Enable) and each of you will approve a read-only Calendar permission once. Nothing to do now.
+The **Import from Google Calendar** button reads your Birthdays calendar and any calendar you tick, shows a tick-list, and adds only what you confirm as special dates. It is read-only.
+
+1. In the same Cloud project, open **APIs & Services, then Library**, search for **Google Calendar API** and click **Enable**.
+2. Nothing else changes: same client ID, same test users.
+3. The first time each of you taps the button, Google asks to **view your calendars**. Allow it once. If Google shows "unverified app", choose Advanced, then continue (this is normal while the app is in Testing).
+
+If the import says the Calendar API is not switched on, repeat step 1 and try again.
 
 ## If sign-in fails
 

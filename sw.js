@@ -1,6 +1,6 @@
-const CACHE = 'olp-1.0.8'; // bump together with APP_VERSION in config.js
+const CACHE = 'olp-1.0.9'; // bump together with APP_VERSION in config.js
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'styles.css',
-  ...'app config util dates store sync audio quotes monster walker home planner pomodoro editors settings more welcome'.split(' ').map(n => n + '.js'),
+  ...'app config util dates store sync audio quotes monster walker calpure calimport home planner pomodoro editors settings more welcome'.split(' ').map(n => n + '.js'),
   ...['180', '192', '512'].map(n => `icon-${n}.png`)];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE)

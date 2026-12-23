@@ -2,6 +2,11 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.9
+- **Import from Google Calendar** (Settings, and the empty Home screen). It reads your Birthdays calendar and any calendars you tick, looks 12 months ahead, shows a tick-list, and adds only what you confirm as special dates. Read-only: it can never change your calendar.
+- Birthdays and contact anniversaries repeat every year. Dates already in the app are marked "Already added", so importing twice never duplicates.
+- Needs the Google Calendar API switched on once and a one-time Calendar permission on each phone (see `GOOGLE_SETUP.md`). Sync still uses only the Drive permission.
+
 ## 1.0.8
 - The app icon is now just the penguin on a transparent background (180, 192 and 512 px). The separate maskable icon was removed, since it needs a solid background.
 

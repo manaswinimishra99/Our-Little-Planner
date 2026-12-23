@@ -3,6 +3,7 @@ import * as store from './store.js';
 import * as sync from './sync.js';
 import { THEMES, PEOPLE, DEFAULT_CLIENT_ID, APP_VERSION } from './config.js';
 import { monster } from './monster.js';
+import { openCalendarImport } from './calimport.js';
 
 const THEME_NAMES = { cream: 'Cream', blush: 'Blush', night: 'Night', winter: 'Winter' };
 const NAMES = { manaswini: 'Manaswini', prajyot: 'Prajyot' };
@@ -63,6 +64,7 @@ export function mount(root) {
         label !== 'Synced' && h('button', { class: 'btn primary', onClick: () => sync.connect() }, 'Connect Google'),
         m.email && label === 'Synced' && h('button', { class: 'btn ghost', onClick: () => sync.syncNow() }, 'Sync now'),
         m.email && label === 'Synced' && h('button', { class: 'btn ghost', onClick: () => sync.shareWithPartner().then(() => toast('Shared with your partner'), e => toast(e.message || 'Could not share')) }, 'Share with partner'),
+        h('button', { class: 'btn ghost', onClick: openCalendarImport }, 'Import from Google Calendar'),
         m.email && h('button', { class: 'btn ghost', onClick: () => { sync.signOut(); render(true); } }, 'Sign out')));
   }
 

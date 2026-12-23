@@ -3,6 +3,8 @@ import * as store from './store.js';
 import { today, nextOccurrence, daysBetween, ordinal, fmt, greeting } from './dates.js';
 import { quoteOfDay } from './quotes.js';
 import { openCountdownEditor } from './editors.js';
+import { openCalendarImport } from './calimport.js';
+import { DEFAULT_CLIENT_ID } from './config.js';
 
 const EMOJI = { anniversary: '💕', birthday: '🎂', other: '✨' };
 const DAY = { day: 'numeric', month: 'long' };
@@ -48,7 +50,8 @@ export function mount(root) {
       hero = h('div', { class: 'card empty' },
         h('h3', {}, 'Add your first special date'),
         h('p', { class: 'muted' }, 'Anniversaries, birthdays, trips. We will count the days for you.'),
-        h('button', { class: 'btn primary', onClick: () => openCountdownEditor() }, 'Add special date'));
+        h('button', { class: 'btn primary', onClick: () => openCountdownEditor() }, 'Add special date'),
+        (store.meta().clientId || DEFAULT_CLIENT_ID) && h('button', { class: 'btn ghost', onClick: openCalendarImport }, 'Import from Google Calendar'));
     }
     root.replaceChildren(h('div', { class: 'screen home' },
       h('p', { class: 'muted date' }, fmt(today(), { weekday: 'long', ...DAY })),

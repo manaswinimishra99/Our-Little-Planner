@@ -1,8 +1,7 @@
-Our Little Planner - update from v1.0.6 to v1.0.8
+Our Little Planner - update from v1.0.8 to v1.0.9 (Google Calendar import)
 
 1. Upload every file in this folder to the repo root (same place as index.html), replacing the old ones.
-2. Delete icon-maskable-512.png from the repo (it is no longer used).
-3. Reload the site once. Remove and re-add the Home-screen icon to see the new one.
-
-v1.0.7: walking penguin above the tab bar, with an On/Off switch in More > Settings.
-v1.0.8: app icon is just the penguin on a transparent background.
+   calpure.js and calimport.js are new.
+2. In Google Cloud (same project): APIs & Services > Library > Google Calendar API > Enable.
+3. Reload the app. Settings > Sync > "Import from Google Calendar".
+   The first time, Google asks you to allow viewing your calendars. Allow it once on each phone.

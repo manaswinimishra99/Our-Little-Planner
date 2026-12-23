@@ -28,15 +28,24 @@ const loadGis = () => gis ||= new Promise((ok, fail) => {
   document.head.append(s);
 });
 
-function requestToken(silent) {
+function requestToken(silent, scope = SCOPE) {
   return new Promise((ok, fail) => {
     if (silent) setTimeout(() => fail(new Error('Please reconnect')), 10000);
     google.accounts.oauth2.initTokenClient({
-      client_id: clientId(), scope: SCOPE, login_hint: store.meta().email || undefined,
+      client_id: clientId(), scope, login_hint: store.meta().email || undefined,
       callback: r => r.error ? fail(new Error(r.error_description || r.error)) : ok(r),
       error_callback: e => fail(new Error(e.type === 'popup_failed_to_open' ? 'Pop-up was blocked' : 'Sign-in was not finished'))
     }).requestAccessToken({ prompt: '' });
   });
+}
+
+// A short-lived token for one extra permission (the calendar import). It is never saved and never used for syncing.
+export async function requestScopeToken(scope) {
+  if (!clientId()) throw new Error('Add your Google Client ID in Settings first');
+  if (!window.google?.accounts) await loadGis();
+  const r = await requestToken(false, scope);
+  if (!r.scope?.includes(scope)) throw new Error('Please allow the Calendar permission');
+  return r.access_token;
 }
 
 export async function connect({ interactive = true } = {}) {

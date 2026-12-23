@@ -24,6 +24,7 @@ For anyone (or any AI) who needs to change the app safely.
 | `util.js` | `h()` element builder, toast, bottom sheet, confirm sheet, `canon()` stable stringify. |
 | `monster.js` | Mascots as SVG strings: the penguin (`monster`, waves on Welcome), the mushroom (`mushroom`, Focus tab), and four nav icons. |
 | `quotes.js` | 40 warm one-liners, picked by day of year. |
+| `calpure.js`, `calimport.js` | Calendar import. `calpure.js` is pure (turns Google events into special dates, removes duplicates, picks the 12-month window). `calimport.js` asks for a read-only Calendar token through `sync.requestScopeToken` (separate from the Drive sync token, never saved), lists calendars, shows the tick-list and adds countdowns with a `gcalId` so repeat imports skip them. |
 | `walker.js` | The walking penguin above the tab bar. Pure helpers `nextTarget` and `pickAction`; `startWalker()` builds it; `celebrate()` fires the `olp-celebrate` event that makes it jump. Per-phone switch is `meta.walker` (on unless set to `false`). Off when the phone asks for reduced motion. |
 | `config.js` | `APP_VERSION`, `DEFAULT_CLIENT_ID`, `DATA_SCHEMA`, file and storage names, themes. |
 | `sw.js` | Offline support (see below). |
