@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Little Planner - icon maker</title>
+<style>
+  body{margin:0;padding:24px 16px 48px;max-width:560px;margin-inline:auto;font:500 16px/1.5 system-ui,sans-serif;background:#f6efe4;color:#3b2f2a}
+  h1{font-size:24px;margin:0 0 4px}p{margin:6px 0 16px;opacity:.75}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  figure{margin:0;background:#fffaf1;border-radius:18px;padding:14px;text-align:center;box-shadow:0 6px 18px -10px #c4694a}
+  canvas{width:140px;height:140px;border-radius:24px;background:#fff}
+  figcaption{font-size:13px;margin:6px 0 10px}
+  button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:10px 16px;background:#c4694a;color:#fff;cursor:pointer}
+  .all{width:100%;margin:18px 0 6px;min-height:50px}
+  #note{min-height:1.5em;font-size:14px}
+</style>
+</head>
+<body>
+<h1>Icon maker</h1>
+<p>Draws the penguin on a cosy cream background and saves the 4 PNG icons the app needs. Upload them next to index.html.</p>
+<div class="grid" id="grid"></div>
+<button class="all" id="all">Download all 4 icons</button>
+<div id="note" role="status"></div>
+<script>
+// the same penguin as monster.js (copied in so this page works on its own, even from a file)
+const PENGUIN = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><ellipse cx="26.5" cy="57" rx="7.5" ry="15" transform="rotate(10 26.5 57)" fill="#6c759b"/>
+  <g class="flip-r"><ellipse cx="73.5" cy="57" rx="8" ry="15.5" transform="rotate(-10 73.5 57)" fill="#6c759b"/></g>
+  <rect x="27" y="38" width="46" height="55" rx="22" fill="#7d86ab"/>
+  <rect x="29.6" y="40" width="40.8" height="47" rx="19" fill="#fffdf8"/>
+  <ellipse cx="50" cy="22.5" rx="24.5" ry="22.5" fill="#7d86ab"/>
+  <ellipse cx="50" cy="20.5" rx="21" ry="17" fill="#fffdf8"/>
+  <g fill="#2d2430"><circle cx="40" cy="15" r="3.2"/><circle cx="60" cy="15" r="3.2"/></g>
+  <g fill="#fff"><circle cx="41.1" cy="13.9" r="1.1"/><circle cx="61.1" cy="13.9" r="1.1"/></g>
+  <path d="M46.5 17Q50 15.5 53.5 17Q53 25 51.5 30Q50 31 49 30Q47 25 46.5 17Z" fill="#f0a644"/>
+  <g fill="#f2a24a"><ellipse cx="38.3" cy="91" rx="9.5" ry="5"/><ellipse cx="61.7" cy="91" rx="9.5" ry="5"/>
+  <ellipse cx="32.8" cy="93.5" rx="4.2" ry="6"/><ellipse cx="38.3" cy="93.5" rx="4.2" ry="6"/><ellipse cx="43.8" cy="93.5" rx="4.2" ry="6"/><ellipse cx="56.2" cy="93.5" rx="4.2" ry="6"/><ellipse cx="61.7" cy="93.5" rx="4.2" ry="6"/><ellipse cx="67.2" cy="93.5" rx="4.2" ry="6"/></g></svg>`;
+const ICONS = [
+  { name: 'icon-180.png', size: 180, scale: 0.74 },
+  { name: 'icon-192.png', size: 192, scale: 0.74 },
+  { name: 'icon-512.png', size: 512, scale: 0.74 },
+  // maskable: Android may crop to a circle, so keep the penguin inside the central safe zone
+  { name: 'icon-maskable-512.png', size: 512, scale: 0.56 }
+];
+
+const penguin = new Promise((ok, fail) => {
+  const img = new Image();
+  img.onload = () => ok(img);
+  img.onerror = () => fail(new Error('Could not draw the penguin'));
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(PENGUIN);
+});
+
+async function draw(icon) {
+  const img = await penguin, s = icon.size;
+  const c = document.createElement('canvas');
+  c.width = c.height = s;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f6efe4';
+  g.fillRect(0, 0, s, s);
+  for (const [x, y, r, col] of [[0.5, 0.0, 0.8, 'rgba(255,255,255,.95)'], [0.0, 0.6, 0.6, 'rgba(169,208,231,.5)'], [1.0, 1.0, 0.7, 'rgba(156,199,185,.45)']]) {
+    const gr = g.createRadialGradient(x * s, y * s, 0, x * s, y * s, r * s);
+    gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, s, s);
+  }
+  const d = s * icon.scale;
+  g.drawImage(img, (s - d) / 2, (s - d) / 2 + s * 0.015, d, d);
+  return c;
+}
+
+function save(canvas, name) {
+  return new Promise(ok => canvas.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    ok();
+  }, 'image/png'));
+}
+
+const note = document.getElementById('note');
+window.makeIcon = async name => (await draw(ICONS.find(i => i.name === name))).toDataURL('image/png');
+
+(async () => {
+  const grid = document.getElementById('grid');
+  for (const icon of ICONS) {
+    const canvas = await draw(icon);
+    const fig = document.createElement('figure');
+    const cap = document.createElement('figcaption');
+    cap.textContent = icon.name + ' (' + icon.size + ' x ' + icon.size + ')';
+    const btn = document.createElement('button');
+    btn.textContent = 'Download';
+    btn.onclick = () => save(canvas, icon.name);
+    fig.append(canvas, cap, btn);
+    grid.append(fig);
+  }
+  document.getElementById('all').onclick = async () => {
+    for (const icon of ICONS) { await save(await draw(icon), icon.name); await new Promise(r => setTimeout(r, 400)); }
+    note.textContent = 'Done. If only some files arrived, tap the single Download buttons for the rest.';
+  };
+  document.body.dataset.ready = '1';
+})().catch(e => { note.textContent = e.message; });
+</script>
+</body>
+</html>

@@ -63,7 +63,7 @@ export function mount(root) {
         label !== 'Synced' && h('button', { class: 'btn primary', onClick: () => sync.connect() }, 'Connect Google'),
         m.email && label === 'Synced' && h('button', { class: 'btn ghost', onClick: () => sync.syncNow() }, 'Sync now'),
         m.email && label === 'Synced' && h('button', { class: 'btn ghost', onClick: () => sync.shareWithPartner().then(() => toast('Shared with your partner'), e => toast(e.message || 'Could not share')) }, 'Share with partner'),
-        m.email && h('button', { class: 'btn ghost', onClick: () => { sync.signOut(); render(true); } }, 'Disconnect')));
+        m.email && h('button', { class: 'btn ghost', onClick: () => { sync.signOut(); render(true); } }, 'Sign out')));
   }
 
   function render(force) {

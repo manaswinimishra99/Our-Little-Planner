@@ -1,4 +1,4 @@
-const CACHE = 'olp-1.0.5'; // bump together with APP_VERSION in config.js
+const CACHE = 'olp-1.0.6'; // bump together with APP_VERSION in config.js
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'styles.css',
   ...'app config util dates store sync audio quotes monster home planner pomodoro editors settings more welcome'.split(' ').map(n => n + '.js'),
   ...['180', '192', '512', 'maskable-512'].map(n => `icon-${n}.png`)];
