@@ -2,6 +2,9 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.10
+- Home, **Coming up** now lists only special dates in the next 15 days. Anything further away stays hidden but is not deleted, and shows up when it gets close. The big countdown at the top still shows the nearest date, however far away.
+
 ## 1.0.9
 - **Import from Google Calendar** (Settings, and the empty Home screen). It reads your Birthdays calendar and any calendars you tick, looks 12 months ahead, shows a tick-list, and adds only what you confirm as special dates. Read-only: it can never change your calendar.
 - Birthdays and contact anniversaries repeat every year. Dates already in the app are marked "Already added", so importing twice never duplicates.

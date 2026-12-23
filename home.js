@@ -16,6 +16,9 @@ export function upcoming(countdowns, from = today()) {
     .sort((a, b) => a.days - b.days || a.rec.title.localeCompare(b.rec.title));
 }
 
+export const COMING_UP_DAYS = 15;
+export const withinDays = (items, n = COMING_UP_DAYS) => items.filter(i => i.days <= n);
+
 export function describe({ rec, next, days }) {
   const n = Number(next.slice(0, 4)) - Number(rec.date.slice(0, 4));
   const when = fmt(next, DAY);
@@ -34,7 +37,8 @@ export function mount(root) {
   function render() {
     const me = store.meta().me, name = store.data().people[me]?.name || 'there';
     const items = upcoming(store.list('countdowns'));
-    const [first, ...rest] = items;
+    const [first, ...others] = items;
+    const rest = withinDays(others);
     let hero;
     if (first) {
       const d = describe(first);
@@ -60,6 +64,7 @@ export function mount(root) {
       hero,
       first && h('div', { class: 'row spread' }, h('h2', {}, 'Coming up'),
         h('button', { class: 'chip add', onClick: () => openCountdownEditor() }, '+ Add')),
+      first && rest.length === 0 && h('p', { class: 'muted' }, `Nothing else in the next ${COMING_UP_DAYS} days.`),
       rest.length > 0 && h('div', { class: 'card rows' }, rest.map(i => {
         const d = describe(i);
         return h('button', { class: 'rowbtn', onClick: () => openCountdownEditor({ id: i.rec.id }) },

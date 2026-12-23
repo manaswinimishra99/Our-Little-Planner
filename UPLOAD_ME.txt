@@ -1,7 +1,4 @@
-Our Little Planner - update from v1.0.8 to v1.0.9 (Google Calendar import)
+Our Little Planner - v1.0.10
 
-1. Upload every file in this folder to the repo root (same place as index.html), replacing the old ones.
-   calpure.js and calimport.js are new.
-2. In Google Cloud (same project): APIs & Services > Library > Google Calendar API > Enable.
-3. Reload the app. Settings > Sync > "Import from Google Calendar".
-   The first time, Google asks you to allow viewing your calendars. Allow it once on each phone.
+Upload these 5 files to the repo root, replacing the old ones, then reload the app.
+Home > Coming up now shows only the next 15 days.
