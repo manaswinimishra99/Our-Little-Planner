@@ -83,6 +83,7 @@ function start() {
   addEventListener('hashchange', show);
   if (!location.hash.startsWith('#/')) location.hash = '#/home'; else show();
   sync.startAuto();
+  import('./pomodoro.js').then(m => m.resumeEngine()).catch(() => {}); // picks up a timer left running
 }
 
 async function boot() {

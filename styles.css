@@ -106,3 +106,23 @@ input:not([type=checkbox]),select,textarea{width:100%;min-width:0;min-height:44p
 .hero .flip-r{transform-box:view-box;transform-origin:71px 47px;animation:wave .9s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:rotate(-140deg)}50%{transform:rotate(-95deg)}}
 .hero svg{overflow:visible}
+
+/* Plan screen */
+.planbar{display:grid;gap:10px;margin-bottom:12px}.planbar .chip{min-width:40px;min-height:40px;text-align:center}
+.plan-title{text-align:center;font-size:20px}
+.dow{margin-bottom:4px}.dow small{opacity:.6;font-weight:700;font-size:11px}
+.cell{text-align:left;color:inherit;align-items:stretch;overflow:hidden}
+.cell .num{display:flex;justify-content:space-between;gap:2px;font-weight:700}.cell .bdg{font-style:normal;font-size:12px}
+.cell .ev-chip{display:block}.cell .more{font-size:10px;opacity:.65}
+.cell.today .num{color:var(--accent)}
+.tg-top{position:sticky;top:0;z-index:5;background:var(--surface)}
+.tg-head{position:static}.tg-head .dayhead{font-size:12px;padding:6px 0;font-weight:700}.dayhead.today{color:var(--accent)}
+.allday{display:grid;grid-template-columns:44px repeat(var(--days,1),minmax(0,1fr));font-size:10px;text-align:center;padding-bottom:4px;border-bottom:1px solid #8883}
+.allday .sp{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:6px;margin:1px;background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.ev b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis}.ev small{display:block;opacity:.7;font-size:10px}
+.ev:focus-visible{outline-offset:-2px}
+.todos{margin-top:14px}.todolist{margin:6px 0 10px;display:grid}
+.todo .dot{margin-right:2px}
+.todos .row .btn{flex:none}
+.ring .clock{display:grid;justify-items:center;z-index:1;font:600 52px/1 Fraunces,serif}.ring .clock small{font:600 13px Quicksand,sans-serif}
+.ring>span{display:block}
