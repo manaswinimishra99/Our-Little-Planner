@@ -4,11 +4,19 @@ const eyes = y => [38, 62].map(x =>
   `<circle cx="${x}" cy="${y}" r="10" fill="#fff"/><circle cx="${x + 1}" cy="${y + 1}" r="5.5" fill="#2d2430"/><circle cx="${x + 3}" cy="${y - 2}" r="2" fill="#fff"/>`).join('');
 const cheeks = y => `<g fill="#f08c94" opacity=".7"><ellipse cx="26" cy="${y}" rx="6" ry="4"/><ellipse cx="74" cy="${y}" rx="6" ry="4"/></g>`;
 
+// the plush penguin: blue fuzzy body, big white face and belly, orange beak and feet
 export const monster = (size = 96, cls = 'bob') => svg(100,
-  `<path d="M28 26Q21 9 27 7Q37 12 39 22ZM72 26Q79 9 73 7Q63 12 61 22Z" fill="#f3d9a4"/>
-  <ellipse cx="35" cy="90" rx="11" ry="6" fill="#5f9e68"/><ellipse cx="65" cy="90" rx="11" ry="6" fill="#5f9e68"/>
-  <path d="M50 17C78 17 89 37 89 58C89 82 72 90 50 90S11 82 11 58C11 37 22 17 50 17Z" fill="#83c387"/>
-  ${eyes(48)}${cheeks(64)}<path d="M39 66Q50 78 61 66" stroke="#2d2430" stroke-width="3.5" fill="none" stroke-linecap="round"/>`, size, cls);
+  `<ellipse cx="26.5" cy="57" rx="7.5" ry="15" transform="rotate(10 26.5 57)" fill="#6c759b"/>
+  <ellipse cx="73.5" cy="57" rx="8" ry="15.5" transform="rotate(-10 73.5 57)" fill="#6c759b"/>
+  <rect x="27" y="38" width="46" height="55" rx="22" fill="#7d86ab"/>
+  <rect x="29.6" y="40" width="40.8" height="47" rx="19" fill="#fffdf8"/>
+  <ellipse cx="50" cy="22.5" rx="24.5" ry="22.5" fill="#7d86ab"/>
+  <ellipse cx="50" cy="20.5" rx="21" ry="17" fill="#fffdf8"/>
+  <g fill="#2d2430"><circle cx="40" cy="15" r="3.2"/><circle cx="60" cy="15" r="3.2"/></g>
+  <g fill="#fff"><circle cx="41.1" cy="13.9" r="1.1"/><circle cx="61.1" cy="13.9" r="1.1"/></g>
+  <path d="M46.5 17Q50 15.5 53.5 17Q53 25 51.5 30Q50 31 49 30Q47 25 46.5 17Z" fill="#f0a644"/>
+  <g fill="#f2a24a"><ellipse cx="38.3" cy="91" rx="9.5" ry="5"/><ellipse cx="61.7" cy="91" rx="9.5" ry="5"/>
+  ${[32.8, 38.3, 43.8, 56.2, 61.7, 67.2].map(x => `<ellipse cx="${x}" cy="93.5" rx="4.2" ry="6"/>`).join('')}</g>`, size, cls);
 
 export const tomato = (size = 96, cls = 'bob') => svg(100,
   `<circle cx="50" cy="57" r="37" fill="#e4604c"/>${eyes(53)}${cheeks(68)}
