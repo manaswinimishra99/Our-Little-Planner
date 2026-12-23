@@ -1,4 +1,4 @@
-const CACHE = 'olp-1.0.2'; // bump together with APP_VERSION in config.js
+const CACHE = 'olp-1.0.4'; // bump together with APP_VERSION in config.js
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'styles.css',
   ...'app config util dates store sync audio quotes monster home planner pomodoro editors settings more welcome'.split(' ').map(n => n + '.js'),
   ...['180', '192', '512', 'maskable-512'].map(n => `icon-${n}.png`)];
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.open(CACHE).then(async c => {
     const hit = await c.match(req, { ignoreSearch: !font });
     if (hit && font) return hit;
-    const net = fetch(req).then(res => {
+    const net = fetch(req, font ? undefined : { cache: 'no-cache' }).then(res => {
       if (res.ok || res.type === 'opaque') c.put(req, res.clone());
       return res;
     });

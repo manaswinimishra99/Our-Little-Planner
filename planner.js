@@ -54,6 +54,13 @@ export function rangeTitle(view, anchor) {
   return `${fmt(a, { day: 'numeric', month: 'short' })} – ${fmt(b, { day: 'numeric', month: 'short' })}`;
 }
 
+// true when the view already shows today, so the Today button has nothing to do
+export function isCurrent(view, anchor, t = today()) {
+  if (view === 'day') return anchor === t;
+  if (view === 'week') return startOfWeek(anchor) === startOfWeek(t);
+  return anchor.slice(0, 7) === t.slice(0, 7);
+}
+
 // ---------- screen ----------
 let view = 'month', anchor = today(); // kept while you visit other tabs
 const myOwner = () => store.meta().me || 'both';
@@ -244,7 +251,7 @@ export function mount(root) {
         h('h2', { class: 'plan-title grow' }, rangeTitle(view, anchor)),
         h('button', { type: 'button', class: 'chip', 'aria-label': 'Next', onClick: () => { anchor = shift(view, anchor, 1); needScroll = true; render(); } }, '›')),
       h('div', { class: 'row spread' },
-        h('button', { type: 'button', class: 'chip', onClick: () => { anchor = today(); needScroll = true; render(); } }, 'Today'),
+        h('button', { type: 'button', class: 'chip', disabled: isCurrent(view, anchor), onClick: () => { anchor = today(); needScroll = true; render(); } }, 'Today'),
         h('div', { class: 'seg' }, VIEWS.map(([id, label]) => h('button', { type: 'button', 'aria-pressed': String(view === id), onClick: () => setView(id) }, label)))));
     body = h('div', { class: 'planbody' });
     const screen = h('div', { class: 'screen plan' }, bar, body);

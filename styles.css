@@ -126,3 +126,4 @@ input:not([type=checkbox]),select,textarea{width:100%;min-width:0;min-height:44p
 .todos .row .btn{flex:none}
 .ring .clock{display:grid;justify-items:center;z-index:1;font:600 52px/1 Fraunces,serif}.ring .clock small{font:600 13px Quicksand,sans-serif}
 .ring>span{display:block}
+.chip:disabled{opacity:.4;cursor:default;box-shadow:none}

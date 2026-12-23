@@ -1,7 +1,7 @@
 import { h, toast } from './util.js';
 import * as store from './store.js';
 import * as audio from './audio.js';
-import { tomato } from './monster.js';
+import { mushroom } from './monster.js';
 import { today, ymd, startOfWeek, addDays, fmtTime, fmt } from './dates.js';
 
 const KEY = 'olp.timer';
@@ -193,7 +193,7 @@ export function mount(root) {
   function render() {
     clock = arc = label = null;
     root.replaceChildren(h('div', { class: 'screen focus' },
-      h('div', { class: 'center' }, h('div', { html: tomato(90, 'bob') }), h('h1', {}, 'Focus time')),
+      h('div', { class: 'center' }, h('div', { html: mushroom(110, 'bob') }), h('h1', {}, 'Focus time')),
       st.status === 'idle' ? idleCard() : runningCard(), logCard()));
   }
 
