@@ -1,12 +1,13 @@
 import { DATA_KEY, META_KEY, DATA_SCHEMA, PEOPLE } from './config.js';
 import { canon } from './util.js';
 
-const COLLS = ['events', 'tasks', 'countdowns', 'focus'];
+const COLLS = ['events', 'tasks', 'countdowns', 'focus', 'habits', 'habitLogs', 'journal', 'goals', 'board', 'gratitude', 'prefs'];
+const UNSAFE = new Set(['__proto__', 'constructor', 'prototype']);
 const uid = () => crypto.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 const blank = () => ({ schema: DATA_SCHEMA, people: {
   manaswini: { name: 'Manaswini', email: '', updatedAt: 0 },
   prajyot: { name: 'Prajyot', email: '', updatedAt: 0 } },
-  events: {}, tasks: {}, countdowns: {}, focus: {} });
+  ...Object.fromEntries(COLLS.map(c => [c, {}])) });
 const blankMeta = () => ({ me: '', theme: 'cream', clientId: '', fileId: '', email: '', lastSync: 0, welcomed: false, walker: true, deviceId: uid() });
 
 let db = blank(), m = blankMeta(), timer = 0, ready = false;
@@ -41,8 +42,13 @@ function absorb(other) {
   if (other.schema > DATA_SCHEMA) throw new Error('Data is from a newer app. Please update.');
   let changed = false;
   for (const p of PEOPLE) changed = take(db.people, p, other.people?.[p]) || changed;
-  for (const c of COLLS)
+  // also keep collections a newer version added, so an older phone can never wipe them when it uploads
+  const names = new Set([...COLLS, ...Object.keys(other).filter(k => k !== 'schema' && k !== 'people' && other[k] && typeof other[k] === 'object' && !Array.isArray(other[k]))]);
+  for (const c of names) {
+    if (UNSAFE.has(c)) continue;
+    if (!Object.hasOwn(db, c)) db[c] = {};
     for (const [id, rec] of Object.entries(other[c] || {})) changed = take(db[c], id, rec) || changed;
+  }
   return changed;
 }
 

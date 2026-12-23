@@ -24,6 +24,9 @@ For anyone (or any AI) who needs to change the app safely.
 | `util.js` | `h()` element builder, toast, bottom sheet, confirm sheet, `canon()` stable stringify. |
 | `monster.js` | Mascots as SVG strings: the penguin (`monster`, waves on Welcome), the mushroom (`mushroom`, Focus tab), and four nav icons. |
 | `quotes.js` | 40 warm one-liners, picked by day of year. |
+| `life.js`, `habits.js`, `journal.js`, `goals.js`, `board.js` | Life planner. `life.js` is the shell with four sections; each section subscribes to the store and redraws itself, and skips a redraw while you are typing. |
+| `gratitude.js`, `vault.js` | Weekend gratitude. `vault.js` seals a note with AES-GCM, key from PBKDF2 over the reveal date plus a random salt; `openNote` refuses before the date. A sealed envelope, not a vault. |
+| `lifepure.js`, `uikit.js` | Pure logic (streaks, goal progress, weekend and reveal dates, picture sizing) and small shared UI helpers. |
 | `calpure.js`, `calimport.js` | Calendar import. `calpure.js` is pure (turns Google events into special dates, removes duplicates, picks the 12-month window). `calimport.js` asks for a read-only Calendar token through `sync.requestScopeToken` (separate from the Drive sync token, never saved), lists calendars, shows the tick-list and adds countdowns with a `gcalId` so repeat imports skip them. |
 | `walker.js` | The walking penguin above the tab bar. Pure helpers `nextTarget` and `pickAction`; `startWalker()` builds it; `celebrate()` fires the `olp-celebrate` event that makes it jump. Per-phone switch is `meta.walker` (on unless set to `false`). Off when the phone asks for reduced motion. |
 | `config.js` | `APP_VERSION`, `DEFAULT_CLIENT_ID`, `DATA_SCHEMA`, file and storage names, themes. |
@@ -97,11 +100,10 @@ One JSON document:
 
 Planned, not built yet:
 
-1. **Google Calendar import** (planned next): read-only. Birthdays calendar plus calendars you choose, shown as a tick-list to confirm, de-duplicated, imported as special dates. Needs the Google Calendar API enabled and a read-only Calendar scope.
-2. **Budget tracker:** INR, shared and personal wallets, monthly category limits.
-3. **Food log:** breakfast, lunch, dinner, snacks, water, favourites, offline food list.
-4. **Life planner:** habits, journal and mood, goals and a vision board.
-5. **Weekend gratitude notes:** encrypted, secret until a year-end reveal date.
-6. **Android app:** a wrapper with a walking-mascot overlay and NFC tap-to-share.
+1. **Budget tracker:** INR, shared and personal wallets, monthly category limits.
+2. **Food log:** breakfast, lunch, dinner, snacks, water, favourites, offline food list.
+3. **Android app:** a wrapper with a walking-mascot overlay and NFC tap-to-share.
+
+Built since the first release: Google Calendar import (1.0.9), Life planner and Weekend gratitude (1.0.11). Their data lives in the collections `habits`, `habitLogs` (id is `habit|date|person`), `journal` (id `person|date`), `goals`, `board`, `gratitude` (id `person|saturday`) and `prefs`. The store keeps any collection it does not recognise, so an older phone never deletes newer data.
 
 Keep the code ready for these: new collections go into the same JSON document with their own `updatedAt` and tombstones, and a bump of `DATA_SCHEMA` only when old copies could not read the new shape.

@@ -60,17 +60,17 @@ function placeholder(root, id) {
 }
 
 async function show() {
-  let id = location.hash.replace('#/', '');
+  const full = location.hash.replace('#/', ''), [id, sub] = full.split('/');
   if (!SCREENS[id]) { location.hash = '#/home'; return; }
-  if (id === route) return;
-  route = id;
+  if (full === route) return;
+  route = full;
   const mine = ++token;
   current?.destroy?.(); current = null;
   shell.tabs.querySelectorAll('.tab').forEach(a => a.dataset.tab === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   let mod;
   try { mod = await SCREENS[id](); } catch { mod = null; }
   if (mine !== token) return;
-  try { current = mod ? mod.mount(app) : placeholder(app, id); }
+  try { current = mod ? mod.mount(app, { sub }) : placeholder(app, id); }
   catch (e) { console.error(e); current = placeholder(app, id); }
   window.scrollTo(0, 0);
   app.classList.add('enter');

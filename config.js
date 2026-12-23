@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.0.10'; // bump together with CACHE in sw.js
+export const APP_VERSION = '1.0.11'; // bump together with CACHE in sw.js
 export const DEFAULT_CLIENT_ID = '';
 export const DATA_SCHEMA = 1;
 export const FILE_NAME = 'our-planner-data.json';

@@ -2,6 +2,13 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.11
+- **Life planner** (More, then Life planner): Habits (daily ticks per person or shared, streaks, a 7-day strip), Journal and mood (one entry per person per day, both visible), Goals (steps and a progress bar) and a Vision board (photos shrunk to about 360 px, up to 12, plus up to 20 notes of words). Everything is shared between you both.
+- **Weekend gratitude** (More, then Weekend gratitude): write one note per person per weekend. Notes are scrambled and sealed, and open together on the reveal date (default 31 December, changeable). It is a sealed envelope, not a bank vault.
+- Ticking a habit, finishing a goal or sealing a note makes the penguin jump.
+- Data now keeps collections it does not know about, so a phone on an older version can no longer wipe newer data. Update both phones together anyway.
+- More has two new links; the old "Soon" rows for these two are gone. Budget tracker and Food log are still to come.
+
 ## 1.0.10
 - Home, **Coming up** now lists only special dates in the next 15 days. Anything further away stays hidden but is not deleted, and shows up when it gets close. The big countdown at the top still shows the nearest date, however far away.
 

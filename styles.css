@@ -138,3 +138,26 @@ input:not([type=checkbox]),select,textarea{width:100%;min-width:0;min-height:44p
 .walker[data-state=jump] svg{animation:hop .9s cubic-bezier(.3,.6,.4,1)}
 @keyframes waddle{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-2px)}}
 @keyframes hop{0%{transform:translateY(0) scale(1,1)}12%{transform:translateY(0) scale(1.08,.9)}45%{transform:translateY(-34px) scale(.96,1.06)}80%{transform:translateY(0) scale(1.06,.92)}100%{transform:translateY(0) scale(1,1)}}
+
+/* Life planner, gratitude notes */
+.back{display:inline-block;margin-bottom:10px;font-weight:700;color:var(--accent);text-decoration:none}
+.life h1,.extra h1{margin:0 0 10px}.life-tabs{margin-bottom:14px;flex-wrap:wrap}.life-tabs button{flex:1}
+.extra textarea,.life textarea{resize:vertical}
+.habit{display:grid;gap:10px}.habit-head{display:flex;align-items:center;gap:12px;text-align:left;width:100%}
+.habit-head .grow{display:grid;min-width:0}.habit-head small{opacity:.7}
+.week{display:flex;gap:6px}.week i{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--ink) 14%,transparent)}.week i.on{background:var(--accent)}
+.ticks{display:flex;gap:8px;flex-wrap:wrap}
+.tick{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;font-weight:700;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.tick span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--ink) 30%,transparent);font-size:15px}
+.tick[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 18%,transparent)}.tick[aria-pressed=true] span{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.moods{display:flex;gap:8px;justify-content:space-between}.moods button{flex:1;font-size:26px;padding:8px 0;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.moods [aria-pressed=true]{background:color-mix(in srgb,var(--accent) 24%,transparent);outline:2px solid var(--accent)}
+.big-mood{font-size:44px;text-align:center;margin:0}
+.goal{display:grid;gap:8px;text-align:left;width:100%}.goal small{opacity:.72}
+.bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{aspect-ratio:1;border-radius:18px;overflow:hidden;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px #0002}
+.tile img{width:100%;height:100%;object-fit:cover}.tile.words span{padding:12px;text-align:center;font:600 20px/1.25 Caveat,cursive;color:#3b2f2a}
+.board-full{width:100%;border-radius:16px}.board-words-big{font:600 28px/1.3 Caveat,cursive;text-align:center;padding:28px 16px;border-radius:16px;color:#3b2f2a;margin:0}
+.note{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}.note p{margin:4px 0 0;white-space:pre-wrap}
+.x{width:36px;height:36px;border-radius:50%;flex:none}
