@@ -2,6 +2,11 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.13
+- **Repeating to-dos and events.** A small Repeat choice (Never, Daily, Weekly, Monthly) sits inside the to-do and event editors. Weekly lets you pick the weekdays. A repeating item is saved once and shows on every matching day; to-dos are ticked one day at a time. Tap a to-do's title in the Plan day view to edit it. Dragging a repeating event changes its time only.
+- **Home is now a calm "Today".** One Today card with at most four things (events, open to-dos, habits not yet ticked) and "and N more" that opens the day. It does not appear when nothing is planned. Habits can be ticked from it.
+- Your nearest special date is a slim card. "Coming up" is one folded line (only dates in the next 15 days) that opens when tapped, and is gone when there is nothing to list. The quote is one quiet line.
+
 ## 1.0.12
 - More: Life planner and Weekend gratitude are now two icon tiles side by side with just the name underneath, instead of link-style rows.
 

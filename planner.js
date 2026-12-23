@@ -1,8 +1,9 @@
-import { h } from './util.js';
+import { h, confirmSheet } from './util.js';
 import * as store from './store.js';
 import { today, ymd, parse, addDays, startOfWeek, daysBetween, fmt, fmtTime, toHM, nextOccurrence } from './dates.js';
-import { openEventEditor, openAddMenu } from './editors.js';
+import { openEventEditor, openAddMenu, openTodoEditor } from './editors.js';
 import { celebrate } from './walker.js';
+import { onDate, isDone, donePatch, isRepeating } from './repeatpure.js';
 
 const HOUR = 56, FIRST = 360, LAST = 1440; // grid runs 06:00 to 24:00, 56px per hour
 const EMOJI = { anniversary: '💕', birthday: '🎂', other: '✨' };
@@ -65,7 +66,10 @@ export function isCurrent(view, anchor, t = today()) {
 // ---------- screen ----------
 let view = 'month', anchor = today(); // kept while you visit other tabs
 const myOwner = () => store.meta().me || 'both';
-const eventsOn = date => store.list('events').filter(e => e.date === date);
+const eventsOn = date => onDate(store.list('events'), date);
+
+// lets Home open the Plan tab on a chosen day
+export function showDay(date) { view = 'day'; anchor = date; }
 
 export function mount(root) {
   let drag = null, deferred = false, skipClick = false, needScroll = true, nowTimer = 0;
@@ -193,6 +197,7 @@ export function mount(root) {
     if (d.armed) {
       skipClick = true; setTimeout(() => { skipClick = false; });
       const p = d.pending;
+      if (p && isRepeating(d.rec)) delete p.date;          // a repeating event only changes time, so the whole series keeps its days
       if (p && Object.entries(p).some(([k, v]) => d.rec[k] !== v)) store.upsert('events', { ...d.rec, ...p });
       else render(); // put the card back where it was
     } else {
@@ -204,12 +209,16 @@ export function mount(root) {
 
   // ----- to-dos for the chosen day -----
   function renderTodos() {
-    const tasks = store.list('tasks').filter(t => t.date === anchor).sort((a, b) => a.done - b.done);
+    const tasks = onDate(store.list('tasks'), anchor).sort((a, b) => isDone(a, anchor) - isDone(b, anchor));
+    const drop = t => { store.remove('tasks', t.id); renderTodos(); };
     todoList.replaceChildren(...(tasks.length ? tasks.map(t => h('div', { class: 'todo' },
-      h('input', { type: 'checkbox', checked: !!t.done, 'aria-label': t.title,
-        onChange: e => { store.upsert('tasks', { ...t, done: e.target.checked }); renderTodos(); if (e.target.checked) celebrate(); } }),
-      h('span', {}, t.title), h('i', { class: 'dot', 'data-who': t.who }),
-      h('button', { type: 'button', class: 'x', 'aria-label': `Delete ${t.title}`, onClick: () => { store.remove('tasks', t.id); renderTodos(); } }, '✕')))
+      h('input', { type: 'checkbox', checked: isDone(t, anchor), 'aria-label': t.title,
+        onChange: e => { store.upsert('tasks', { ...t, ...donePatch(t, anchor, e.target.checked) }); renderTodos(); if (e.target.checked) celebrate(); } }),
+      h('button', { type: 'button', class: 'todo-title', 'aria-label': `Edit ${t.title}`, onClick: () => openTodoEditor({ id: t.id }) },
+        t.title, isRepeating(t) && h('small', { class: 'rep-tag' }, '🔁')),
+      h('i', { class: 'dot', 'data-who': t.who }),
+      h('button', { type: 'button', class: 'x', 'aria-label': `Delete ${t.title}`,
+        onClick: () => isRepeating(t) ? confirmSheet('Delete this repeating to-do?', 'It will disappear on every day, for both of you.', 'Delete').then(ok => ok && drop(t)) : drop(t) }, '✕')))
       : [h('p', { class: 'muted' }, 'Nothing to do yet. Add something small.')]));
   }
   function todoCard() {

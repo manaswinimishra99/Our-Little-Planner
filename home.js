@@ -1,10 +1,16 @@
 import { h } from './util.js';
 import * as store from './store.js';
-import { today, nextOccurrence, daysBetween, ordinal, fmt, greeting } from './dates.js';
+import { today, nextOccurrence, daysBetween, ordinal, fmt, fmtTime, greeting } from './dates.js';
 import { quoteOfDay } from './quotes.js';
 import { openCountdownEditor } from './editors.js';
 import { openCalendarImport } from './calimport.js';
 import { DEFAULT_CLIENT_ID } from './config.js';
+import { todayPlan } from './todaypure.js';
+import { donePatch, repeatLabel } from './repeatpure.js';
+import { owners, logId } from './lifepure.js';
+import { openEventEditor, openTodoEditor } from './editors.js';
+import { showDay } from './planner.js';
+import { celebrate } from './walker.js';
 
 const EMOJI = { anniversary: '💕', birthday: '🎂', other: '✨' };
 const DAY = { day: 'numeric', month: 'long' };
@@ -33,39 +39,66 @@ export function describe({ rec, next, days }) {
 
 const inDays = days => days === 0 ? 'today!' : `in ${days} ${days === 1 ? 'day' : 'days'}`;
 
+const initial = id => (store.data().people[id]?.name || id)[0].toUpperCase();
+
 export function mount(root) {
+  let comingOpen = false;
+
+  function todayCard(day) {
+    const plan = todayPlan({ events: store.list('events'), tasks: store.list('tasks'), habits: store.list('habits'), logs: store.list('habitLogs') }, day);
+    if (!plan.total) return null;
+    const row = item => {
+      const r = item.rec;
+      if (item.kind === 'event')
+        return h('button', { type: 'button', class: 'trow', onClick: () => openEventEditor({ id: r.id }) },
+          h('span', { class: 'ttime' }, fmtTime(r.start).replace(' ', '')), h('span', { class: 'grow' }, h('b', {}, r.title)));
+      if (item.kind === 'todo')
+        return h('div', { class: 'trow' },
+          h('button', { type: 'button', class: 'tcheck', 'aria-label': `Done: ${r.title}`, onClick: () => {
+            store.upsert('tasks', { ...r, ...donePatch(r, day, true) }); celebrate(); render(); } }),
+          h('button', { type: 'button', class: 'grow ttitle', onClick: () => openTodoEditor({ id: r.id }) },
+            h('b', {}, r.title), r.repeat && r.repeat !== 'never' && h('small', {}, '🔁 ' + repeatLabel(r).replace(' · never ends', '').replace('Repeats ', '').toLowerCase())));
+      const logs = store.list('habitLogs');
+      return h('div', { class: 'trow' }, h('span', { class: 'temoji' }, r.emoji || '✨'), h('span', { class: 'grow' }, h('b', {}, r.title)),
+        h('span', { class: 'tticks' }, owners(r).map(who => {
+          const on = logs.some(l => l.id === logId(r.id, day, who) && l.done);
+          return h('button', { type: 'button', class: 'tick mini', 'data-who': who, 'aria-pressed': String(on), 'aria-label': `${store.data().people[who]?.name || who}: ${r.title}`,
+            onClick: () => { store.upsert('habitLogs', { id: logId(r.id, day, who), habitId: r.id, date: day, who, done: !on }); if (!on) celebrate(); render(); } }, initial(who));
+        })));
+    };
+    return h('div', { class: 'card today' },
+      h('div', { class: 'row spread' }, h('h2', {}, 'Today'), h('small', { class: 'muted' }, `${plan.total} thing${plan.total === 1 ? '' : 's'}`)),
+      plan.items.map(row),
+      plan.more > 0 && h('button', { type: 'button', class: 'more-link', onClick: () => { showDay(day); location.hash = '#/plan'; } }, `and ${plan.more} more ›`));
+  }
+
   function render() {
     const me = store.meta().me, name = store.data().people[me]?.name || 'there';
     const items = upcoming(store.list('countdowns'));
     const [first, ...others] = items;
     const rest = withinDays(others);
-    let hero;
-    if (first) {
-      const d = describe(first);
-      hero = h('div', { class: 'card countdown', role: 'button', tabindex: 0, 'aria-label': first.rec.title,
+    const hero = h('div', { class: 'card empty' },
+      h('h3', {}, 'Add your first special date'),
+      h('p', { class: 'muted' }, 'Anniversaries, birthdays, trips. We will count the days for you.'),
+      h('button', { class: 'btn primary', onClick: () => openCountdownEditor() }, 'Add special date'),
+      (store.meta().clientId || DEFAULT_CLIENT_ID) && h('button', { class: 'btn ghost', onClick: openCalendarImport }, 'Import from Google Calendar'));
+    const slim = first && (() => { const d = describe(first);
+      return h('div', { class: 'card countdown slim', role: 'button', tabindex: 0, 'aria-label': first.rec.title,
         onClick: () => openCountdownEditor({ id: first.rec.id }),
         onKeydown: e => e.key === 'Enter' && openCountdownEditor({ id: first.rec.id }) },
-        h('div', { class: 'emoji' }, d.emoji),
-        h('div', { class: 'title' }, first.rec.title),
-        h('div', { class: 'big' }, d.big),
-        first.days > 0 && h('div', { class: 'unit' }, first.days === 1 ? 'day to go' : 'days to go'),
-        h('div', { class: 'muted' }, d.sub));
-    } else {
-      hero = h('div', { class: 'card empty' },
-        h('h3', {}, 'Add your first special date'),
-        h('p', { class: 'muted' }, 'Anniversaries, birthdays, trips. We will count the days for you.'),
-        h('button', { class: 'btn primary', onClick: () => openCountdownEditor() }, 'Add special date'),
-        (store.meta().clientId || DEFAULT_CLIENT_ID) && h('button', { class: 'btn ghost', onClick: openCalendarImport }, 'Import from Google Calendar'));
-    }
+        h('span', { class: 'badge' }, d.emoji),
+        h('span', { class: 'grow' }, h('b', { class: 'title' }, first.rec.title), h('small', { class: 'muted' }, d.sub)),
+        h('span', { class: 'when' }, inDays(first.days))); })();
     root.replaceChildren(h('div', { class: 'screen home' },
       h('p', { class: 'muted date' }, fmt(today(), { weekday: 'long', ...DAY })),
       h('h1', {}, `${greeting()},`, h('br'), name),
-      h('div', { class: 'card quote' }, `“${quoteOfDay(today())}”`),
-      hero,
-      first && h('div', { class: 'row spread' }, h('h2', {}, 'Coming up'),
-        h('button', { class: 'chip add', onClick: () => openCountdownEditor() }, '+ Add')),
-      first && rest.length === 0 && h('p', { class: 'muted' }, `Nothing else in the next ${COMING_UP_DAYS} days.`),
-      rest.length > 0 && h('div', { class: 'card rows' }, rest.map(i => {
+      h('p', { class: 'quote' }, `“${quoteOfDay(today())}”`),
+      todayCard(today()),
+      first ? slim : hero,
+      rest.length > 0 && h('button', { type: 'button', class: 'coming-line', 'aria-expanded': String(comingOpen),
+        onClick: () => { comingOpen = !comingOpen; render(); } },
+        h('span', {}, `Coming up · ${rest.length} in the next ${COMING_UP_DAYS} days`), h('span', {}, comingOpen ? '⌃' : '›')),
+      rest.length > 0 && comingOpen && h('div', { class: 'card rows' }, rest.map(i => {
         const d = describe(i);
         return h('button', { class: 'rowbtn', onClick: () => openCountdownEditor({ id: i.rec.id }) },
           h('span', { class: 'badge' }, d.emoji),
