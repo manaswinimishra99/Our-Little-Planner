@@ -22,7 +22,7 @@ Everything sits in ONE flat folder (no sub-folders) so uploading from a phone is
 - **Screens:** `app.js` (start-up, tabs, sync chip), `welcome.js`, `home.js`, `planner.js`, `pomodoro.js`, `more.js`, `settings.js`, `editors.js`
 - **Helpers:** `store.js` (data), `sync.js` (Google Drive), `audio.js` (sounds), `dates.js`, `util.js`, `quotes.js`, `monster.js` (the mascots), `config.js`
 - **App shell:** `index.html`, `styles.css`, `manifest.webmanifest`, `sw.js`
-- **Icons:** `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, plus `icons.html` to remake them
+- **Icons:** `icon-180.png`, `icon-192.png`, `icon-512.png`, plus `icons.html` to remake them
 - **Docs:** this file, `GOOGLE_SETUP.md`, `ARCHITECTURE.md`, `PROMPT_TEMPLATE.md`, `CHANGELOG.md`
 - **Not needed online:** the `tests` folder and `progress.md`. Leave them out of the upload if you like.
 
@@ -48,7 +48,7 @@ Everything sits in ONE flat folder (no sub-folders) so uploading from a phone is
 ## Updating the app
 
 1. Upload the changed files to the repository (the same names replace the old ones).
-2. **Bump the version in two places, together:** `APP_VERSION` in `config.js` and `CACHE` in `sw.js` (for example `1.0.6` and `olp-1.0.6`). Add a line to `CHANGELOG.md`.
+2. **Bump the version in two places, together:** `APP_VERSION` in `config.js` and `CACHE` in `sw.js` (for example `1.0.8` and `olp-1.0.8`). Add a line to `CHANGELOG.md`.
 3. On each phone, close the app fully and open it. The app notices the new version, reloads once by itself, and then shows the new look. If something still looks old, close it fully and open it once more.
 
 ## Backups

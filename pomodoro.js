@@ -3,6 +3,7 @@ import * as store from './store.js';
 import * as audio from './audio.js';
 import { mushroom } from './monster.js';
 import { today, ymd, startOfWeek, addDays, fmtTime, fmt } from './dates.js';
+import { celebrate } from './walker.js';
 
 const KEY = 'olp.timer';
 const CIRC = 2 * Math.PI * 44;
@@ -74,6 +75,7 @@ function finish() {
   notifyDone();
   safe(() => navigator.userActivation?.hasBeenActive && navigator.vibrate?.([200, 100, 200]));
   reset();
+  celebrate();
 }
 
 export function startTimer(minutes, sound) {

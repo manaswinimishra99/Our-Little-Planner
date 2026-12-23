@@ -7,7 +7,7 @@ const blank = () => ({ schema: DATA_SCHEMA, people: {
   manaswini: { name: 'Manaswini', email: '', updatedAt: 0 },
   prajyot: { name: 'Prajyot', email: '', updatedAt: 0 } },
   events: {}, tasks: {}, countdowns: {}, focus: {} });
-const blankMeta = () => ({ me: '', theme: 'cream', clientId: '', fileId: '', email: '', lastSync: 0, welcomed: false, deviceId: uid() });
+const blankMeta = () => ({ me: '', theme: 'cream', clientId: '', fileId: '', email: '', lastSync: 0, welcomed: false, walker: true, deviceId: uid() });
 
 let db = blank(), m = blankMeta(), timer = 0, ready = false;
 const subs = new Set();

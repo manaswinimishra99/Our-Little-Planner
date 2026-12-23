@@ -84,6 +84,7 @@ function start() {
   if (!location.hash.startsWith('#/')) location.hash = '#/home'; else show();
   sync.startAuto();
   import('./pomodoro.js').then(m => m.resumeEngine()).catch(() => {}); // picks up a timer left running
+  import('./walker.js').then(m => m.startWalker()).catch(() => {});
 }
 
 async function boot() {

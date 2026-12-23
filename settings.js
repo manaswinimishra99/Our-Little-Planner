@@ -79,6 +79,11 @@ export function mount(root) {
         h('div', { class: 'chips' }, THEMES.map(t =>
           h('button', { type: 'button', 'aria-pressed': String(m.theme === t),
             onClick: () => { store.meta({ theme: t }); document.documentElement.dataset.theme = t; render(true); } }, THEME_NAMES[t])))),
+      h('div', { class: 'card' }, h('b', {}, 'Walking penguin'),
+        h('p', { class: 'muted' }, 'A little penguin strolls above the tab bar while the app is open.'),
+        h('div', { class: 'chips' }, [['On', true], ['Off', false]].map(([name, v]) =>
+          h('button', { type: 'button', 'aria-pressed': String((m.walker !== false) === v),
+            onClick: () => { store.meta({ walker: v }); render(true); } }, name)))),
       PEOPLE.map(personCard),
       syncCard(),
       h('div', { class: 'card' }, h('b', {}, 'Your data'),

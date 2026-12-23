@@ -2,6 +2,14 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.8
+- The app icon is now just the penguin on a transparent background (180, 192 and 512 px). The separate maskable icon was removed, since it needs a solid background.
+
+## 1.0.7
+- A small penguin now strolls back and forth just above the tab bar while the app is open. It pauses, waves now and then, and jumps when you tick a to-do or finish a focus session.
+- It never blocks a tap, stays out of the way of the tab bar, and is skipped when the phone asks for reduced motion.
+- New **Walking penguin** On/Off switch in More, then Settings. It is a per-phone setting.
+
 ## 1.0.6
 - Step 5: icon maker page (`icons.html`), the four PNG icons, and the docs (`README.md`, `GOOGLE_SETUP.md`, `ARCHITECTURE.md`, `PROMPT_TEMPLATE.md`, this file).
 - The Settings button that signs out of Google is now labelled **Sign out**.

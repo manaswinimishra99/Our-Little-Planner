@@ -2,6 +2,7 @@ import { h } from './util.js';
 import * as store from './store.js';
 import { today, ymd, parse, addDays, startOfWeek, daysBetween, fmt, fmtTime, toHM, nextOccurrence } from './dates.js';
 import { openEventEditor, openAddMenu } from './editors.js';
+import { celebrate } from './walker.js';
 
 const HOUR = 56, FIRST = 360, LAST = 1440; // grid runs 06:00 to 24:00, 56px per hour
 const EMOJI = { anniversary: '💕', birthday: '🎂', other: '✨' };
@@ -206,7 +207,7 @@ export function mount(root) {
     const tasks = store.list('tasks').filter(t => t.date === anchor).sort((a, b) => a.done - b.done);
     todoList.replaceChildren(...(tasks.length ? tasks.map(t => h('div', { class: 'todo' },
       h('input', { type: 'checkbox', checked: !!t.done, 'aria-label': t.title,
-        onChange: e => { store.upsert('tasks', { ...t, done: e.target.checked }); renderTodos(); } }),
+        onChange: e => { store.upsert('tasks', { ...t, done: e.target.checked }); renderTodos(); if (e.target.checked) celebrate(); } }),
       h('span', {}, t.title), h('i', { class: 'dot', 'data-who': t.who }),
       h('button', { type: 'button', class: 'x', 'aria-label': `Delete ${t.title}`, onClick: () => { store.remove('tasks', t.id); renderTodos(); } }, '✕')))
       : [h('p', { class: 'muted' }, 'Nothing to do yet. Add something small.')]));

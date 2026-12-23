@@ -18,9 +18,9 @@
 </head>
 <body>
 <h1>Icon maker</h1>
-<p>Draws the penguin on a cosy cream background and saves the 4 PNG icons the app needs. Upload them next to index.html.</p>
+<p>Draws just the penguin on a transparent background and saves the 3 PNG icons the app needs. Upload them next to index.html.</p>
 <div class="grid" id="grid"></div>
-<button class="all" id="all">Download all 4 icons</button>
+<button class="all" id="all">Download all 3 icons</button>
 <div id="note" role="status"></div>
 <script>
 // the same penguin as monster.js (copied in so this page works on its own, even from a file)
@@ -36,11 +36,9 @@ const PENGUIN = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" w
   <g fill="#f2a24a"><ellipse cx="38.3" cy="91" rx="9.5" ry="5"/><ellipse cx="61.7" cy="91" rx="9.5" ry="5"/>
   <ellipse cx="32.8" cy="93.5" rx="4.2" ry="6"/><ellipse cx="38.3" cy="93.5" rx="4.2" ry="6"/><ellipse cx="43.8" cy="93.5" rx="4.2" ry="6"/><ellipse cx="56.2" cy="93.5" rx="4.2" ry="6"/><ellipse cx="61.7" cy="93.5" rx="4.2" ry="6"/><ellipse cx="67.2" cy="93.5" rx="4.2" ry="6"/></g></svg>`;
 const ICONS = [
-  { name: 'icon-180.png', size: 180, scale: 0.74 },
-  { name: 'icon-192.png', size: 192, scale: 0.74 },
-  { name: 'icon-512.png', size: 512, scale: 0.74 },
-  // maskable: Android may crop to a circle, so keep the penguin inside the central safe zone
-  { name: 'icon-maskable-512.png', size: 512, scale: 0.56 }
+  { name: 'icon-180.png', size: 180, scale: 0.86 },
+  { name: 'icon-192.png', size: 192, scale: 0.86 },
+  { name: 'icon-512.png', size: 512, scale: 0.86 }
 ];
 
 const penguin = new Promise((ok, fail) => {
@@ -55,13 +53,7 @@ async function draw(icon) {
   const c = document.createElement('canvas');
   c.width = c.height = s;
   const g = c.getContext('2d');
-  g.fillStyle = '#f6efe4';
-  g.fillRect(0, 0, s, s);
-  for (const [x, y, r, col] of [[0.5, 0.0, 0.8, 'rgba(255,255,255,.95)'], [0.0, 0.6, 0.6, 'rgba(169,208,231,.5)'], [1.0, 1.0, 0.7, 'rgba(156,199,185,.45)']]) {
-    const gr = g.createRadialGradient(x * s, y * s, 0, x * s, y * s, r * s);
-    gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, s, s);
-  }
+  // no background on purpose: just the penguin on transparent
   const d = s * icon.scale;
   g.drawImage(img, (s - d) / 2, (s - d) / 2 + s * 0.015, d, d);
   return c;
