@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="cream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File check</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,100,1&family=Quicksand:wght@400..700&display=swap">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="snow"></div>
+<div id="app">
+<h1>File check</h1>
+<div class="card" id="files">Checking…</div>
+<div class="card"><h3>Themes</h3><div class="chips" id="themes"></div></div>
+<div class="card"><h3>Sounds</h3><div class="chips" id="sounds"></div></div>
+<div class="card center" id="art"></div>
+</div>
+<script type="module">
+const $ = id => document.getElementById(id);
+const names = 'index.html manifest.webmanifest sw.js styles.css config.js util.js dates.js store.js sync.js audio.js quotes.js monster.js'.split(' ');
+const button = (box, label, fn) => {
+  const b = document.createElement('button');
+  b.textContent = label; b.onclick = fn; $(box).append(b);
+};
+let ok = 0;
+const rows = await Promise.all(names.map(async n => {
+  try {
+    const res = await fetch('./' + n, { cache: 'no-store' });
+    if (!res.ok) throw new Error('missing');
+    if (n.endsWith('.js') && n !== 'sw.js') await import('./' + n);
+    if (n.endsWith('.webmanifest')) await res.json();
+    ok++;
+    return '✅ ' + n;
+  } catch (e) { return `❌ ${n}: ${e.message}`; }
+}));
+$('files').innerText = `${ok} of ${names.length} files OK\n` + rows.join('\n');
+
+['cream', 'blush', 'night', 'winter'].forEach(t => button('themes', t, () => document.documentElement.dataset.theme = t));
+try {
+  const a = await import('./audio.js');
+  a.SOUNDS.forEach(s => button('sounds', s.label, () => a.play(s.id)));
+  button('sounds', 'Chime', a.chime);
+  button('sounds', 'Stop', a.stop);
+} catch {}
+try {
+  const m = await import('./monster.js'), q = await import('./quotes.js');
+  $('art').innerHTML = m.monster() + m.tomato();
+  const p = document.createElement('p'); p.className = 'quote'; p.textContent = q.quoteOfDay(); $('art').append(p);
+} catch {}
+</script>
+</body>
+</html>
