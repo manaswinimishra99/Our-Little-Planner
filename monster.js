@@ -7,7 +7,7 @@ const cheeks = y => `<g fill="#f08c94" opacity=".7"><ellipse cx="26" cy="${y}" r
 // the plush penguin: blue fuzzy body, big white face and belly, orange beak and feet
 export const monster = (size = 96, cls = 'bob') => svg(100,
   `<ellipse cx="26.5" cy="57" rx="7.5" ry="15" transform="rotate(10 26.5 57)" fill="#6c759b"/>
-  <ellipse cx="73.5" cy="57" rx="8" ry="15.5" transform="rotate(-10 73.5 57)" fill="#6c759b"/>
+  <g class="flip-r"><ellipse cx="73.5" cy="57" rx="8" ry="15.5" transform="rotate(-10 73.5 57)" fill="#6c759b"/></g>
   <rect x="27" y="38" width="46" height="55" rx="22" fill="#7d86ab"/>
   <rect x="29.6" y="40" width="40.8" height="47" rx="19" fill="#fffdf8"/>
   <ellipse cx="50" cy="22.5" rx="24.5" ry="22.5" fill="#7d86ab"/>

@@ -20,11 +20,12 @@ export function toast(msg) {
   setTimeout(() => t.remove(), 2600);
 }
 
-export function sheet(title, build) {
+export function sheet(title, build, onClose) {
   let open = true;
   const close = () => {
     if (!open) return;
     open = false;
+    onClose?.();
     removeEventListener('keydown', onKey);
     wrap.classList.add('out');
     setTimeout(() => wrap.remove(), 220);
@@ -41,18 +42,14 @@ export function sheet(title, build) {
 
 export function confirmSheet(title, text, yes = 'Yes') {
   return new Promise(resolve => {
-    let answer = false;
-    const done = sheet(title, close => [
+    let done = false;
+    const finish = v => { if (!done) { done = true; resolve(v); } };
+    sheet(title, close => [
       h('p', {}, text),
       h('div', { class: 'row' },
         h('button', { class: 'btn ghost', onClick: close }, 'Cancel'),
-        h('button', { class: 'btn primary', onClick: () => { answer = true; close(); } }, yes))
-    ]);
-    // resolve however the sheet closes
-    const el = document.body.lastElementChild;
-    new MutationObserver((_, o) => { if (!el.isConnected) { o.disconnect(); resolve(answer); } })
-      .observe(document.body, { childList: true });
-    void done;
+        h('button', { class: 'btn primary', onClick: () => { finish(true); close(); } }, yes))
+    ], () => finish(false));
   });
 }
 
