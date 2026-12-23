@@ -18,24 +18,27 @@ export const monster = (size = 96, cls = 'bob') => svg(100,
   <g fill="#f2a24a"><ellipse cx="38.3" cy="91" rx="9.5" ry="5"/><ellipse cx="61.7" cy="91" rx="9.5" ry="5"/>
   ${[32.8, 38.3, 43.8, 56.2, 61.7, 67.2].map(x => `<ellipse cx="${x}" cy="93.5" rx="4.2" ry="6"/>`).join('')}</g>`, size, cls);
 
-// the plush mushroom: dusty pink cap with stitched white spots and little ears, cream base, tiny smile
+// the plush mushroom (from the photos): round muted-pink cap with a seam and gathered edge, three stitched
+// cream spots, two upright cat ears, and a flat cream base with a tiny smile
 export const mushroom = (size = 96, cls = 'bob') => svg(100,
-  `<ellipse cx="25" cy="17" rx="7" ry="11" transform="rotate(-24 25 17)" fill="#f7e6e0"/>
-  <ellipse cx="25" cy="18" rx="3.6" ry="7" transform="rotate(-24 25 18)" fill="#efc9c3"/>
-  <ellipse cx="75" cy="17" rx="7" ry="11" transform="rotate(24 75 17)" fill="#f7e6e0"/>
-  <ellipse cx="75" cy="18" rx="3.6" ry="7" transform="rotate(24 75 18)" fill="#efc9c3"/>
-  <path d="M20 62Q18 93 50 94Q82 93 80 62Z" fill="#fdf4ea"/>
-  <path d="M26 90Q50 98 74 90" stroke="#ecdccb" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M6 62C3 24 28 9 50 9C72 9 97 24 94 62Q50 74 6 62Z" fill="#d4a29c"/>
-  <path d="M14 62Q50 72 86 62" stroke="#e6bdb7" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
-  <path d="M34 66Q36 62 34 60M50 68Q51 63 50 61M66 66Q64 62 66 60" stroke="#c18f89" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
-  <g fill="#fbf4ee" stroke="#fff" stroke-width="1.4" stroke-dasharray="2.2 2.2">
-    <ellipse cx="25" cy="42" rx="9" ry="12.5" transform="rotate(-14 25 42)"/>
-    <ellipse cx="77" cy="49" rx="8" ry="11.5" transform="rotate(12 77 49)"/>
-    <ellipse cx="70" cy="19" rx="9" ry="6" transform="rotate(-22 70 19)"/></g>
-  <circle cx="37" cy="78" r="3.7" fill="#4a2a28"/><circle cx="63" cy="78" r="3.7" fill="#4a2a28"/>
-  <path d="M46 83.5Q50 87 54 83.5" stroke="#4a2a28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <ellipse cx="29" cy="84" rx="5" ry="3.2" fill="#f4b9b3" opacity=".55"/><ellipse cx="71" cy="84" rx="5" ry="3.2" fill="#f4b9b3" opacity=".55"/>`, size, cls);
+  `<g transform="translate(3 9) scale(.94)">
+  <g transform="rotate(-24 24 9)"><ellipse cx="24" cy="8" rx="8" ry="12.5" fill="#f2dfcc" stroke="#e0c4b0" stroke-width="1"/><ellipse cx="26.5" cy="10" rx="4.4" ry="8.6" fill="#dcb0a6"/></g>
+  <g transform="rotate(24 76 9)"><ellipse cx="76" cy="8" rx="8" ry="12.5" fill="#f2dfcc" stroke="#e0c4b0" stroke-width="1"/><ellipse cx="73.5" cy="10" rx="4.4" ry="8.6" fill="#dcb0a6"/></g>
+  <path d="M19 64Q16 94 50 95Q84 94 81 64Z" fill="#fbf2e6"/>
+  <path d="M24 91Q50 99 76 91" stroke="#e9d9c6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M5 62C1 26 24 9 50 9C76 9 99 26 95 62Q50 76 5 62Z" fill="#cfa59c"/>
+  <ellipse cx="34" cy="24" rx="16" ry="8" fill="#fff" opacity=".1" transform="rotate(-20 34 24)"/>
+  <path d="M50 9Q48 20 51 29" stroke="#bd918a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
+  <path d="M12 63Q50 75 88 63" stroke="#dcb8b0" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".85"/>
+  <path d="M22 66Q24 61 22 58M33 69Q35 63 33 60M44 71Q45 65 44 62M56 71Q55 65 56 62M67 69Q65 63 67 60M78 66Q76 61 78 58" stroke="#b9908a" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".6"/>
+  <g fill="#f8f1e4" stroke="#fffaf0" stroke-width="1.5" stroke-dasharray="2 2">
+    <ellipse cx="24" cy="44" rx="9.5" ry="14" transform="rotate(-10 24 44)"/>
+    <ellipse cx="78" cy="50" rx="8.5" ry="12" transform="rotate(10 78 50)"/>
+    <ellipse cx="68" cy="20" rx="9.5" ry="6.2" transform="rotate(-24 68 20)"/></g>
+  <circle cx="34" cy="80" r="3.8" fill="#4b2824"/><circle cx="34" cy="80" r="2.2" fill="#2f1815"/>
+  <circle cx="66" cy="80" r="3.8" fill="#4b2824"/><circle cx="66" cy="80" r="2.2" fill="#2f1815"/>
+  <path d="M46.5 85Q50 88.2 53.5 85" stroke="#4b2824" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="25" cy="85" rx="5" ry="3" fill="#f3bdb5" opacity=".5"/><ellipse cx="75" cy="85" rx="5" ry="3" fill="#f3bdb5" opacity=".5"/></g>`, size, cls);
 
 const icon = d => svg(24, `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`, 22);
 export const icons = {
