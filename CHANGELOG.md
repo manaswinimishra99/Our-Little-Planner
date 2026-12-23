@@ -2,6 +2,12 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.15
+- **Shared lists** (More, then Shared lists, the third tile): name a list (Groceries, packing, movies), add items, tick them off. Ticked items drop to the bottom and stay until you press "Clear ticked". Both phones see and edit the same lists. Rename or delete a list with the pencil. It has its own switch in "Parts you use".
+
+## 1.0.14
+- **Parts you use** (More, then Settings): on/off switches for Habits, Journal and mood, Goals, Vision board, Weekend gratitude and the Walking penguin. A part you switch off disappears from the app on that phone; nothing is deleted and you can switch it back on. The choice is per phone (it is not shared), so you each see only what you use. The old penguin On/Off card moved into this list.
+
 ## 1.0.13
 - **Repeating to-dos and events.** A small Repeat choice (Never, Daily, Weekly, Monthly) sits inside the to-do and event editors. Weekly lets you pick the weekdays. A repeating item is saved once and shows on every matching day; to-dos are ticked one day at a time. Tap a to-do's title in the Plan day view to edit it. Dragging a repeating event changes its time only.
 - **Home is now a calm "Today".** One Today card with at most four things (events, open to-dos, habits not yet ticked) and "and N more" that opens the day. It does not appear when nothing is planned. Habits can be ticked from it.

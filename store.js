@@ -1,7 +1,7 @@
 import { DATA_KEY, META_KEY, DATA_SCHEMA, PEOPLE } from './config.js';
 import { canon } from './util.js';
 
-const COLLS = ['events', 'tasks', 'countdowns', 'focus', 'habits', 'habitLogs', 'journal', 'goals', 'board', 'gratitude', 'prefs'];
+const COLLS = ['events', 'tasks', 'countdowns', 'focus', 'habits', 'habitLogs', 'journal', 'goals', 'board', 'gratitude', 'prefs', 'lists', 'listItems'];
 const UNSAFE = new Set(['__proto__', 'constructor', 'prototype']);
 const uid = () => crypto.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 const blank = () => ({ schema: DATA_SCHEMA, people: {

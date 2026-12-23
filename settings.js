@@ -1,5 +1,6 @@
 import { h, toast, confirmSheet } from './util.js';
 import * as store from './store.js';
+import { PARTS, isOn, partPatch } from './partspure.js';
 import * as sync from './sync.js';
 import { THEMES, PEOPLE, DEFAULT_CLIENT_ID, APP_VERSION } from './config.js';
 import { monster } from './monster.js';
@@ -81,11 +82,14 @@ export function mount(root) {
         h('div', { class: 'chips' }, THEMES.map(t =>
           h('button', { type: 'button', 'aria-pressed': String(m.theme === t),
             onClick: () => { store.meta({ theme: t }); document.documentElement.dataset.theme = t; render(true); } }, THEME_NAMES[t])))),
-      h('div', { class: 'card' }, h('b', {}, 'Walking penguin'),
-        h('p', { class: 'muted' }, 'A little penguin strolls above the tab bar while the app is open.'),
-        h('div', { class: 'chips' }, [['On', true], ['Off', false]].map(([name, v]) =>
-          h('button', { type: 'button', 'aria-pressed': String((m.walker !== false) === v),
-            onClick: () => { store.meta({ walker: v }); render(true); } }, name)))),
+      h('div', { class: 'card parts' }, h('b', {}, 'Parts you use'),
+        h('p', { class: 'muted' }, 'Switch off what you do not need. It disappears from the app on this phone. Nothing is deleted.'),
+        h('div', { class: 'rows' }, PARTS.map(([id, emoji, name]) => {
+          const on = isOn(m, id);
+          return h('div', { class: 'part' }, h('span', { class: 'temoji' }, emoji), h('span', { class: 'grow' }, h('b', {}, name)),
+            h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-checked': String(on), 'aria-label': name,
+              onClick: () => { store.meta(partPatch(store.meta(), id, !on)); render(true); } }, h('i')));
+        }))),
       PEOPLE.map(personCard),
       syncCard(),
       h('div', { class: 'card' }, h('b', {}, 'Your data'),

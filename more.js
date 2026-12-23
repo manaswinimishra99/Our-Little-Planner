@@ -1,9 +1,12 @@
 import { h } from './util.js';
 import * as settings from './settings.js';
+import * as store from './store.js';
+import { isOn, anyLife } from './partspure.js';
 
 const SOON = [['💰', 'Budget tracker'], ['🍽️', 'Food log']];
 const EXTRAS = { life: ['🌱', 'Life planner', () => import('./life.js')],
-  gratitude: ['💌', 'Weekend gratitude', () => import('./gratitude.js')] };
+  gratitude: ['💌', 'Weekend gratitude', () => import('./gratitude.js')],
+  lists: ['🛒', 'Shared lists', () => import('./lists.js')] };
 
 function mountExtra(root, id) {
   const slot = h('div', {});
@@ -16,10 +19,11 @@ function mountExtra(root, id) {
 export function mount(root, { sub } = {}) {
   if (EXTRAS[sub]) return mountExtra(root, sub);
   const slot = h('div', {});
+  const meta = store.meta(), tiles = Object.entries(EXTRAS).filter(([id]) => id === 'life' ? anyLife(meta) : isOn(meta, id));
   root.replaceChildren(h('div', { class: 'screen more' },
     h('h1', {}, 'More'),
-    h('div', { class: 'card' }, h('b', {}, 'Together'),
-      h('div', { class: 'tiles' }, Object.entries(EXTRAS).map(([id, [e, t]]) =>
+    tiles.length > 0 && h('div', { class: 'card' }, h('b', {}, 'Together'),
+      h('div', { class: 'tiles' }, tiles.map(([id, [e, t]]) =>
         h('a', { class: 'tile-link', href: `#/more/${id}` }, h('span', { class: 'tile-icon' }, e), h('span', { class: 'tile-label' }, t))))),
     h('div', { class: 'card' }, h('b', {}, 'Coming next'),
       h('div', { class: 'rows' }, SOON.map(([e, t]) =>

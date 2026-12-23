@@ -192,3 +192,14 @@ input:not([type=checkbox]),select,textarea{width:100%;min-width:0;min-height:44p
 .countdown.slim{display:flex;align-items:center;gap:12px;padding:12px 16px;text-align:left}
 .countdown.slim .grow{flex:1;min-width:0;display:grid}.countdown.slim .when{font-weight:700;color:var(--accent);font-size:14px;flex:none}
 .coming-line{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;padding:0 6px;font-weight:600;font-size:13px;opacity:.75}
+
+/* Parts you use (1.0.14) */
+.parts .rows{padding:2px 0}.part{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}.part:first-child{border-top:0}
+.part .grow{flex:1}.switch{width:48px;height:28px;border-radius:99px;background:color-mix(in srgb,var(--ink) 22%,transparent);padding:3px;display:flex;justify-content:flex-start;flex:none}
+.switch i{width:22px;height:22px;border-radius:50%;background:#fff;display:block;transition:transform .15s}
+.switch[aria-checked=true]{background:var(--accent)}.switch[aria-checked=true] i{transform:translateX(20px)}
+
+/* Shared lists (1.0.15): three tiles in one row */
+.more .tiles{grid-template-columns:repeat(3,1fr);gap:8px}.more .tile-link{padding:14px 4px}
+.more .tile-icon{width:52px;height:52px;font-size:28px}.more .tile-label{font-size:12.5px}
+.lists .linkbtn{background:none;padding:0;font:inherit}
