@@ -2,6 +2,9 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.19
+- **Editing an event on a phone works.** The editor opened and then closed straight away, because the phone's follow-up "click" after a tap landed on the dark area behind the sheet. A sheet now ignores taps on that area for the first moment after it opens.
+
 ## 1.0.18
 - **Prajyot's phone can now find the shared planner.** The app used to ignore a planner file shared by someone whose Gmail it didn't know yet (his phone had Manaswini's Gmail box empty), so it only offered to create a new one. It now says "A planner was shared with you" with the owner's Gmail and a **Use it** button. It never uses a stranger's file without asking.
 
