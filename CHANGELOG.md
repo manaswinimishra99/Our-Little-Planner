@@ -2,6 +2,12 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.18
+- **Prajyot's phone can now find the shared planner.** The app used to ignore a planner file shared by someone whose Gmail it didn't know yet (his phone had Manaswini's Gmail box empty), so it only offered to create a new one. It now says "A planner was shared with you" with the owner's Gmail and a **Use it** button. It never uses a stranger's file without asking.
+
+## 1.0.17
+- **Tapping an event now always opens it.** Before, a tap that rested slightly long (about half a second), or a tap on the little handle at the bottom of the card, was taken for the start of a drag and did nothing. If the card did not move, it now opens the editor.
+
 ## 1.0.16
 - **Google client ID is built in.** It is public (it is not the client secret), so the app now ships with it and neither phone has to type it. This fixes "Error 401: invalid_client / The OAuth client was not found", which comes from a mistyped ID. The built-in ID always wins over anything typed earlier. The Google client ID box disappears from Settings and the Welcome screens.
 

@@ -199,7 +199,7 @@ export function mount(root) {
       const p = d.pending;
       if (p && isRepeating(d.rec)) delete p.date;          // a repeating event only changes time, so the whole series keeps its days
       if (p && Object.entries(p).some(([k, v]) => d.rec[k] !== v)) store.upsert('events', { ...d.rec, ...p });
-      else render(); // put the card back where it was
+      else { render(); openEventEditor({ id: d.rec.id }); } // nothing moved: it was a tap that rested a little long
     } else {
       skipClick = true; setTimeout(() => { skipClick = false; });
       openEventEditor({ id: d.rec.id });

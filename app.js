@@ -25,6 +25,13 @@ function chipLabel(status) {
 }
 
 function askFirstSetup() {
+  const c = sync.getSharedCandidate();
+  if (c) return confirmSheet('A planner was shared with you', `${c.owner} shared a planner file with you on Google Drive. Use it as your shared planner?`, 'Use it')
+    .then(ok => ok ? sync.useSharedFile(c.id) : askFirstSetupNew());
+  return askFirstSetupNew();
+}
+
+function askFirstSetupNew() {
   return confirmSheet('Are you the first to set this up?',
     'If yes, I will create the shared planner file in your Google Drive and share it with your partner. If your partner already did this, choose Cancel and ask them to share it with you.',
     'Yes').then(ok => ok && sync.syncNow({ create: true }));

@@ -1,5 +1,6 @@
 import * as store from './store.js';
 import { DEFAULT_CLIENT_ID, FILE_NAME, PEOPLE, pickClientId } from './config.js';
+import { chooseFile } from './syncpure.js';
 import { canon } from './util.js';
 
 const SCOPE = 'openid email profile https://www.googleapis.com/auth/drive';
@@ -81,8 +82,14 @@ async function findFile() {
     fields: 'files(id,ownedByMe,owners(emailAddress))', pageSize: '20' });
   const { files } = await (await api(`${FILES}?${q}`)).json();
   const ours = PEOPLE.map(p => store.data().people[p].email.trim().toLowerCase()).filter(Boolean);
-  return files.find(f => f.ownedByMe || ours.includes(f.owners?.[0]?.emailAddress?.toLowerCase()))?.id || '';
+  const pick = chooseFile(files, ours);
+  sharedCandidate = pick.candidate;
+  return pick.id;
 }
+
+let sharedCandidate = null;
+export const getSharedCandidate = () => sharedCandidate;
+export function useSharedFile(id) { store.meta({ fileId: id }); sharedCandidate = null; return syncNow(); }
 
 async function createFile() {
   const b = 'olp' + Date.now();
