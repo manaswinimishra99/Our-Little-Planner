@@ -6,6 +6,8 @@ import { openCountdownEditor } from './editors.js';
 import { openCalendarImport } from './calimport.js';
 import { DEFAULT_CLIENT_ID, pickClientId } from './config.js';
 import { todayPlan } from './todaypure.js';
+import { scaleRows } from './scalepure.js';
+import { onDate } from './repeatpure.js';
 import { donePatch, repeatLabel } from './repeatpure.js';
 import { owners, logId } from './lifepure.js';
 import { openEventEditor, openTodoEditor } from './editors.js';
@@ -45,8 +47,23 @@ export function mount(root) {
   let comingOpen = false;
 
   function todayCard(day) {
-    const plan = todayPlan({ events: store.list('events'), tasks: store.list('tasks'), habits: store.list('habits'), logs: store.list('habitLogs') }, day);
+    const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+    const dayEvents = onDate(store.list('events'), day);
+    const scale = scaleRows(dayEvents, nowMin);
+    const onScale = scale.filter(r => r.kind === 'event').length;
+    // Timed events live on the ruler; the four-item cap covers everything else.
+    const plan = todayPlan({ events: dayEvents.filter(e => !Number.isFinite(e.start)), tasks: store.list('tasks'), habits: store.list('habits'), logs: store.list('habitLogs') }, day);
+    plan.total += onScale;
     if (!plan.total) return null;
+    const ruler = scale.length > 0 && h('div', { class: 'ruler', role: 'list' }, scale.map(r => {
+      if (r.kind === 'now')
+        return h('div', { class: 'rnow', role: 'listitem', 'data-kind': 'now', 'aria-label': `Now, ${fmtTime(r.min)}` },
+          h('span', { class: 'rtime' }, fmtTime(r.min).replace(' ', '')), h('i', { class: 'rpin' }));
+      return h('button', { type: 'button', class: 'rev', role: 'listitem', 'data-kind': 'event', 'data-state': r.state,
+        onClick: () => openEventEditor({ id: r.rec.id }) },
+        h('span', { class: 'rtime' }, fmtTime(r.rec.start).replace(' ', '')),
+        h('span', { class: 'grow' }, h('b', {}, r.rec.title), Number.isFinite(r.rec.end) && h('small', {}, `until ${fmtTime(r.rec.end).replace(' ', '')}`)));
+    }));
     const row = item => {
       const r = item.rec;
       if (item.kind === 'event')
@@ -68,6 +85,7 @@ export function mount(root) {
     };
     return h('div', { class: 'card today' },
       h('div', { class: 'row spread' }, h('h2', {}, 'Today'), h('small', { class: 'muted' }, `${plan.total} thing${plan.total === 1 ? '' : 's'}`)),
+      ruler,
       plan.items.map(row),
       plan.more > 0 && h('button', { type: 'button', class: 'more-link', onClick: () => { showDay(day); location.hash = '#/plan'; } }, `and ${plan.more} more ›`));
   }
@@ -107,5 +125,6 @@ export function mount(root) {
       }))));
   }
   render();
-  return { update: render, destroy: () => root.replaceChildren() };
+  const tick = setInterval(render, 60000); // keeps the now pin moving
+  return { update: render, destroy: () => { clearInterval(tick); root.replaceChildren(); } };
 }

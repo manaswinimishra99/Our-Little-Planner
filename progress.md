@@ -61,3 +61,6 @@ Ruling: --accent is ink, orange only as --pin on .now (design rule: single orang
 Ruling: theme picker hidden while THEMES has one entry; welcome step 3 retitled 'Your Gmail addresses'
 Ruling: Home keeps its Today card layout, ruled-scale timeline on Home is not part of this version
 Ruling: removed Caveat handwriting font and winter snow; quotes and board words use Hanken Grotesk
+- 1.0.24 Ruling: timed events render on the Home ruler and the four-item cap now covers only to-dos and habits (all-day events stay in the capped list) — keeps a busy day from hiding tasks — if wrong, a day with many events pushes the card tall (events are uncapped).
+- 1.0.24 Ruling: ruler is a vertical list, not a horizontal hour scale — fits a 390px phone and gives 48px tap rows — if wrong, switch to the hour-scale from the mockup.
+- 1.0.24 Ruling: the pin colour comes from --pin (orange in Bench radio, ribbon red in Library lamp), so the orange-only-for-time rule holds.

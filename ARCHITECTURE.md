@@ -119,3 +119,6 @@ Two themes live in `config.js` (`THEMES`, `THEME_NAMES`, `THEME_COLORS`, `normTh
 
 ### Bench radio details
 One theme, `bench` (Bench radio). Tokens live at the top of `styles.css` (`--bg --surface --ink --accent --pin --line --hi --bezel --danger --r --r-ctl --f-*`). `--accent` is ink on purpose: orange (`--pin`) is reserved for the current-time pin (`.now`). The component skin is the last block of `styles.css`. `config.js` `normTheme()` maps any older saved theme to `bench`; adding a second theme later only needs a new `[data-theme=...]` token block, a name in `THEMES`, and the picker will reappear.
+
+## Ruled scale on Home (1.0.24)
+`scalepure.js` `scaleRows(events, nowMin)` returns today's timed events sorted by start, each marked `past`, `live` or `next`, with one `{kind:'now'}` row inserted before the first `next` event (events without an end count as one hour; all-day events are left out). `home.js` renders it as `.ruler` inside the Today card and re-renders every 60 seconds.
