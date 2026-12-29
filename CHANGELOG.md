@@ -2,6 +2,9 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.28
+- **The bottom bar is docked.** The Home, Plan, Focus and More bar no longer floats: it is full width and stuck to the bottom edge, with a thin line along its top, in all four looks. The add button, the toast and the walking penguin moved up to sit above it. Tabs keep their full touch size.
+
 ## 1.0.27
 - **Fourth look: Kintsugi lacquer.** Dark plum lacquer with gold hairlines. Gilda Display headings, Jost text and Red Hat Mono times. Buttons and selected states are outlined in gold instead of filled, the add button is a round gold ring, and the now marker is a gold line with a small glowing dot. A done to-do gets a gold seam across its box, like a mended crack. Nothing is orange. All four mock-up looks are now in the app.
 

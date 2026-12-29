@@ -439,3 +439,13 @@ input:not([type=checkbox]),select,textarea{background:#CFCEC8;border:0;border-ra
 [data-theme=kintsugi] .badge,[data-theme=kintsugi] .tile-icon,[data-theme=kintsugi] .tile-link,[data-theme=kintsugi] .tile{border-radius:10px}
 [data-theme=kintsugi] .rnow .rpin::before{border-radius:50%;width:9px;height:9px;top:-4px}
 [data-theme=kintsugi] .rev[data-state=live] .grow::after{background:var(--accent)}
+
+/* Docked tab bar (1.0.28): full width, stuck to the bottom edge, in every theme */
+.tabbar,[data-theme] .tabbar{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:0;padding:6px 12px calc(env(safe-area-inset-bottom) + 6px);box-shadow:0 -1px 0 var(--line),0 -8px 18px #0000001f}
+[data-theme=herbarium] .tabbar{box-shadow:0 -1px 0 var(--ink),0 -4px 0 var(--bg),0 -5px 0 var(--ink)}
+[data-theme=kintsugi] .tabbar{box-shadow:0 -1px 0 var(--gold-line),0 -8px 18px #0000004d}
+[data-theme=library] .tabbar{box-shadow:0 -1px 0 var(--line),0 -8px 18px #00000059}
+.tabbar{max-width:none}
+.fab,[data-theme] .fab{bottom:calc(env(safe-area-inset-bottom) + 88px)}
+.walker{left:0;right:0;max-width:none;padding:0 16px;bottom:calc(env(safe-area-inset-bottom) + 72px)}
+.toast{bottom:calc(env(safe-area-inset-bottom) + 92px)}
