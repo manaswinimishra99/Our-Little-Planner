@@ -2,6 +2,10 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.21
+- **Tap a date to peek.** In Month view, tapping a date now opens a small panel from the top. It lists the day's events (with times), to-dos (tick them right there) and special dates, then offers **+ Event**, **+ To-do** and **+ Special date** for that day, plus **Open the full day**. Close it with ✕, Escape or a tap outside.
+- **The Week view is gone.** Plan now has Month and Day. Saved events and to-dos are unaffected.
+
 ## 1.0.20
 - **Calm corner.** A quiet "Breathe for a moment" button under the timer on Focus (only when no session is running). It opens a full-screen breathing circle with box breathing, four seconds each for in, hold, out and hold. It runs until you tap Done (or press Escape). Silent, no vibration. It has its own **Calm corner** switch in Parts you use.
 

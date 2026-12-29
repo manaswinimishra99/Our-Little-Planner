@@ -20,7 +20,7 @@ export function toast(msg) {
   setTimeout(() => t.remove(), 2600);
 }
 
-export function sheet(title, build, onClose) {
+export function sheet(title, build, onClose, { top = false } = {}) {
   let open = true;
   const born = Date.now();
   const close = () => {
@@ -32,7 +32,7 @@ export function sheet(title, build, onClose) {
     setTimeout(() => wrap.remove(), 220);
   };
   const onKey = e => e.key === 'Escape' && close();
-  const wrap = h('div', { class: 'backdrop', onClick: e => e.target === wrap && Date.now() - born > 400 && close() },
+  const wrap = h('div', { class: 'backdrop' + (top ? ' top' : ''), onClick: e => e.target === wrap && Date.now() - born > 400 && close() },
     h('section', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
       h('header', {}, h('h2', {}, title), h('button', { class: 'x', 'aria-label': 'Close', onClick: close }, '✕')),
       build(close)));

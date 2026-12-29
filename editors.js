@@ -110,11 +110,11 @@ export function openTodoEditor({ id, date } = {}) {
   });
 }
 
-export function openCountdownEditor({ id } = {}) {
+export function openCountdownEditor({ id, date } = {}) {
   const old = id ? store.get('countdowns', id) : null;
   let kind = old?.kind || 'anniversary';
   const title = text(old?.title || '', { placeholder: 'Anniversary, birthday, trip...' });
-  const day = h('input', { type: 'date', value: old?.date || today() });
+  const day = h('input', { type: 'date', value: old?.date || date || today() });
   const yearly = h('input', { type: 'checkbox', checked: old ? !!old.yearly : kind !== 'other' });
   sheet(old ? 'Edit special date' : 'New special date', close => {
     if (!old) focusSoon(title);

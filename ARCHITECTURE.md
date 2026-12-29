@@ -31,6 +31,7 @@ For anyone (or any AI) who needs to change the app safely.
 | `repeatpure.js`, `todaypure.js` | Pure logic for repeating items (`occursOn`, `donePatch`, `repeatLabel`; fields `repeat`, `repDays`, `doneDates` on a task or event) and for what Home's Today card shows (`todayPlan`, capped at 4). |
 | `listpure.js`, `lists.js` | Shared lists: pure ordering/counting, and the screen. Collections `lists` (title) and `listItems` (`listId`, `text`, `done`, `added`); one record per item so two phones adding at once never clash. |
 | breathpure.js, calm.js | Box breathing timing (pure) and the full-screen Calm corner opened from Focus |
+| peek.js | The Month-view day peek: a top sheet with the day's items and add buttons |
 | `partspure.js` | The "Parts you use" list and `isOn`/`partPatch`. Stored per phone in `meta.parts` (a part is off only when exactly `false`); the penguin keeps `meta.walker`. |
 | `walker.js` | The walking penguin above the tab bar. Pure helpers `nextTarget` and `pickAction`; `startWalker()` builds it; `celebrate()` fires the `olp-celebrate` event that makes it jump. Per-phone switch is `meta.walker` (on unless set to `false`). Off when the phone asks for reduced motion. |
 | `config.js` | `APP_VERSION`, `DEFAULT_CLIENT_ID`, `DATA_SCHEMA`, file and storage names, themes. |

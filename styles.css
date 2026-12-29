@@ -216,3 +216,15 @@ input:not([type=checkbox]),select,textarea{width:100%;min-width:0;min-height:44p
 .calm-rounds{margin:0;text-align:center;min-height:1.4em}
 .calm-done{min-width:160px}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* Day peek: a sheet that drops from the top */
+@keyframes down{from{translate:0 -100%}}
+.backdrop.top{align-items:flex-start}
+.backdrop.top .sheet{border-radius:0 0 28px 28px;padding:calc(env(safe-area-inset-top) + 16px) 18px 18px;animation:down .4s cubic-bezier(.2,1.1,.4,1)}
+.peek-list{display:grid;gap:6px}
+.peek-row{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,var(--surface))}
+.peek-row b{display:block;font-weight:700}.peek-row small{display:block;opacity:.7}
+.peek-row.special{background:color-mix(in srgb,var(--both) 22%,var(--surface))}
+.peek-row .emoji{font-size:18px}
+.peek-add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.peek-add .btn{padding:10px 4px;font-size:13px}
+.peek .linkbtn{justify-self:center;color:var(--accent);font-weight:700;padding:6px}

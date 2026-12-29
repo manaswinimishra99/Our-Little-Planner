@@ -4,10 +4,11 @@ import { today, ymd, parse, addDays, startOfWeek, daysBetween, fmt, fmtTime, toH
 import { openEventEditor, openAddMenu, openTodoEditor } from './editors.js';
 import { celebrate } from './walker.js';
 import { onDate, isDone, donePatch, isRepeating } from './repeatpure.js';
+import { openDayPeek } from './peek.js';
 
 const HOUR = 56, FIRST = 360, LAST = 1440; // grid runs 06:00 to 24:00, 56px per hour
 const EMOJI = { anniversary: '💕', birthday: '🎂', other: '✨' };
-const VIEWS = [['month', 'Month'], ['week', 'Week'], ['day', 'Day']];
+const VIEWS = [['month', 'Month'], ['day', 'Day']];
 
 // ---------- pure helpers (tested in node) ----------
 export function monthGrid(anchor) {
@@ -43,7 +44,6 @@ export const minutesToY = m => (m - FIRST) / 60 * HOUR;
 
 export function shift(view, anchor, dir) {
   if (view === 'day') return addDays(anchor, dir);
-  if (view === 'week') return addDays(anchor, 7 * dir);
   const d = parse(anchor), last = new Date(d.getFullYear(), d.getMonth() + dir + 1, 0).getDate();
   return ymd(new Date(d.getFullYear(), d.getMonth() + dir, Math.min(d.getDate(), last)));
 }
@@ -51,15 +51,12 @@ export function shift(view, anchor, dir) {
 export function rangeTitle(view, anchor) {
   if (view === 'month') return fmt(anchor, { month: 'long', year: 'numeric' });
   if (view === 'day') return fmt(anchor, { weekday: 'long', day: 'numeric', month: 'long' });
-  const a = startOfWeek(anchor), b = addDays(a, 6);
-  if (a.slice(0, 7) === b.slice(0, 7)) return `${fmt(a, { day: 'numeric' })} – ${fmt(b, { day: 'numeric', month: 'long' })}`;
-  return `${fmt(a, { day: 'numeric', month: 'short' })} – ${fmt(b, { day: 'numeric', month: 'short' })}`;
+  return fmt(anchor, { month: 'long', year: 'numeric' });
 }
 
 // true when the view already shows today, so the Today button has nothing to do
 export function isCurrent(view, anchor, t = today()) {
   if (view === 'day') return anchor === t;
-  if (view === 'week') return startOfWeek(anchor) === startOfWeek(t);
   return anchor.slice(0, 7) === t.slice(0, 7);
 }
 
@@ -86,7 +83,7 @@ export function mount(root) {
         const evs = eventsOn(date).sort((a, b) => a.start - b.start), specials = specialsOn(cds, date);
         return h('button', { type: 'button', class: 'cell' + (date.slice(0, 7) !== anchor.slice(0, 7) ? ' off' : '') + (date === t ? ' today' : ''),
           'data-date': date, 'aria-label': `${fmt(date, { weekday: 'long', day: 'numeric', month: 'long' })}, ${evs.length} events`,
-          onClick: () => go('day', date) },
+          onClick: () => openDayPeek(date, { openDay: () => go('day', date) }) },
           h('span', { class: 'num' }, String(Number(date.slice(8))), specials.map(s => h('i', { class: 'bdg', title: s.title }, EMOJI[s.kind] || '✨'))),
           evs.slice(0, 2).map(e => h('span', { class: 'ev-chip', 'data-who': e.who }, e.title)),
           evs.length > 2 && h('span', { class: 'more' }, `+${evs.length - 2} more`));
@@ -241,12 +238,12 @@ export function mount(root) {
   // ----- drawing -----
   function renderBody() {
     const oldTg = body.querySelector('.tg'), keep = oldTg ? oldTg.scrollTop : null;
-    const days = view === 'week' ? Array.from({ length: 7 }, (_, i) => addDays(startOfWeek(anchor), i)) : [anchor];
+    const days = [anchor];
     body.replaceChildren(view === 'month' ? monthView() : timeGrid(days));
     const tg = body.querySelector('.tg');
     if (tg) {
       if (needScroll || keep == null) {
-        const n = anchor === today() || (view === 'week' && days.includes(today())) ? nowMinutes() - 90 : 480;
+        const n = anchor === today() ? nowMinutes() - 90 : 480;
         tg.scrollTop = Math.max(0, minutesToY(Math.max(FIRST, n)));
         needScroll = false;
       } else tg.scrollTop = keep;
