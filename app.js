@@ -2,7 +2,7 @@ import * as store from './store.js';
 import * as sync from './sync.js';
 import { h, confirmSheet } from './util.js';
 import { monster, icons } from './monster.js';
-import { DEFAULT_CLIENT_ID } from './config.js';
+import { DEFAULT_CLIENT_ID, pickClientId } from './config.js';
 
 const TABS = [['home', 'Home'], ['plan', 'Plan'], ['focus', 'Focus'], ['more', 'More']];
 const SCREENS = {
@@ -20,7 +20,7 @@ applyTheme();
 let shell = null, current = null, route = '', token = 0, enterTimer = 0, promptedNoFile = false;
 
 function chipLabel(status) {
-  if (!(store.meta().clientId || DEFAULT_CLIENT_ID).trim()) return 'Local only';
+  if (!pickClientId(DEFAULT_CLIENT_ID, store.meta().clientId)) return 'Local only';
   return { idle: 'Synced', syncing: 'Syncing...', 'needs-auth': 'Reconnect', error: 'Reconnect', 'no-file': 'Set up sync', off: 'Local only' }[status] || 'Local only';
 }
 
@@ -32,7 +32,7 @@ function askFirstSetup() {
 
 function chipTap() {
   const s = sync.getStatus();
-  if (!(store.meta().clientId || DEFAULT_CLIENT_ID).trim()) { location.hash = '#/more'; return; }
+  if (!pickClientId(DEFAULT_CLIENT_ID, store.meta().clientId)) { location.hash = '#/more'; return; }
   if (s === 'no-file') askFirstSetup();
   else if (s === 'needs-auth' || s === 'error' || s === 'off') sync.connect();
   else if (s === 'idle') sync.syncNow();

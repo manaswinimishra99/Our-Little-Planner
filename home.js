@@ -4,7 +4,7 @@ import { today, nextOccurrence, daysBetween, ordinal, fmt, fmtTime, greeting } f
 import { quoteOfDay } from './quotes.js';
 import { openCountdownEditor } from './editors.js';
 import { openCalendarImport } from './calimport.js';
-import { DEFAULT_CLIENT_ID } from './config.js';
+import { DEFAULT_CLIENT_ID, pickClientId } from './config.js';
 import { todayPlan } from './todaypure.js';
 import { donePatch, repeatLabel } from './repeatpure.js';
 import { owners, logId } from './lifepure.js';
@@ -81,7 +81,7 @@ export function mount(root) {
       h('h3', {}, 'Add your first special date'),
       h('p', { class: 'muted' }, 'Anniversaries, birthdays, trips. We will count the days for you.'),
       h('button', { class: 'btn primary', onClick: () => openCountdownEditor() }, 'Add special date'),
-      (store.meta().clientId || DEFAULT_CLIENT_ID) && h('button', { class: 'btn ghost', onClick: openCalendarImport }, 'Import from Google Calendar'));
+      pickClientId(DEFAULT_CLIENT_ID, store.meta().clientId) && h('button', { class: 'btn ghost', onClick: openCalendarImport }, 'Import from Google Calendar'));
     const slim = first && (() => { const d = describe(first);
       return h('div', { class: 'card countdown slim', role: 'button', tabindex: 0, 'aria-label': first.rec.title,
         onClick: () => openCountdownEditor({ id: first.rec.id }),

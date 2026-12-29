@@ -2,6 +2,9 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.16
+- **Google client ID is built in.** It is public (it is not the client secret), so the app now ships with it and neither phone has to type it. This fixes "Error 401: invalid_client / The OAuth client was not found", which comes from a mistyped ID. The built-in ID always wins over anything typed earlier. The Google client ID box disappears from Settings and the Welcome screens.
+
 ## 1.0.15
 - **Shared lists** (More, then Shared lists, the third tile): name a list (Groceries, packing, movies), add items, tick them off. Ticked items drop to the bottom and stay until you press "Clear ticked". Both phones see and edit the same lists. Rename or delete a list with the pencil. It has its own switch in "Parts you use".
 

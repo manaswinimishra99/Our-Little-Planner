@@ -2,7 +2,7 @@ import { h, toast, confirmSheet } from './util.js';
 import * as store from './store.js';
 import { PARTS, isOn, partPatch } from './partspure.js';
 import * as sync from './sync.js';
-import { THEMES, PEOPLE, DEFAULT_CLIENT_ID, APP_VERSION } from './config.js';
+import { THEMES, PEOPLE, DEFAULT_CLIENT_ID, APP_VERSION, pickClientId } from './config.js';
 import { monster } from './monster.js';
 import { openCalendarImport } from './calimport.js';
 
@@ -11,7 +11,7 @@ const NAMES = { manaswini: 'Manaswini', prajyot: 'Prajyot' };
 
 export function statusLabel() {
   const m = store.meta();
-  if (!(m.clientId || DEFAULT_CLIENT_ID).trim()) return 'Local only';
+  if (!pickClientId(DEFAULT_CLIENT_ID, m.clientId)) return 'Local only';
   const s = sync.getStatus();
   if (s === 'syncing') return 'Syncing...';
   if (s === 'idle') return 'Synced';
@@ -53,7 +53,7 @@ export function mount(root) {
   }
 
   function syncCard() {
-    const m = store.meta(), label = statusLabel(), hasId = !!(m.clientId || DEFAULT_CLIENT_ID).trim();
+    const m = store.meta(), label = statusLabel(), hasId = !!pickClientId(DEFAULT_CLIENT_ID, m.clientId);
     return h('div', { class: 'card' },
       h('div', { class: 'row spread' }, h('b', {}, 'Sync with Google Drive'), h('span', { class: 'pill' }, label)),
       m.email && h('p', { class: 'muted' }, m.email),

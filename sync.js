@@ -1,5 +1,5 @@
 import * as store from './store.js';
-import { DEFAULT_CLIENT_ID, FILE_NAME, PEOPLE } from './config.js';
+import { DEFAULT_CLIENT_ID, FILE_NAME, PEOPLE, pickClientId } from './config.js';
 import { canon } from './util.js';
 
 const SCOPE = 'openid email profile https://www.googleapis.com/auth/drive';
@@ -10,7 +10,7 @@ const TOKEN_KEY = 'olp.token';
 let token = null, status = 'off', error = '', busy = null, again = false, gis = null, auto = false;
 try { token = JSON.parse(sessionStorage.getItem(TOKEN_KEY)); } catch {}
 const listeners = new Set();
-const clientId = () => (store.meta().clientId || DEFAULT_CLIENT_ID).trim();
+const clientId = () => pickClientId(DEFAULT_CLIENT_ID, store.meta().clientId);
 const live = () => token && token.exp > Date.now();
 const set = (s, msg = '') => { status = s; error = msg; listeners.forEach(fn => fn(s, msg)); };
 const clearToken = () => { token = null; sessionStorage.removeItem(TOKEN_KEY); };
