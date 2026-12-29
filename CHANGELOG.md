@@ -2,6 +2,10 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.23
+- **Second look: Library lamp.** A dark green-felt theme with parchment ink, EB Garamond headings, Source Serif 4 text and Cutive Mono times. 4px corners, letterpress headings, a red ribbon as the current-time marker, and a ribbon that drops into the box when a to-do is done. Nothing in it is orange.
+- The theme picker is back in Settings and in the welcome steps, now with Bench radio and Library lamp. The browser bar colour follows the theme, and a saved Library lamp loads without a flash of the light look.
+
 ## 1.0.22
 - **New look: Bench radio.** The four old themes (Cream, Blush, Night, Winter) are replaced by one: warm grey surfaces, recessed bezels, raised controls with a lit top edge and a dark bottom edge, a fine speckled grain, and three fonts (Schibsted Grotesk, Hanken Grotesk, DM Mono). To-do checks are flip toggles. The only orange anywhere is the pin that marks the current time on the Day view.
 - Anyone who had picked an older theme is moved to Bench radio automatically. The theme picker is hidden in Settings and in the welcome steps while there is only one look.

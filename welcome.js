@@ -2,9 +2,8 @@ import { h } from './util.js';
 import * as store from './store.js';
 import * as sync from './sync.js';
 import { monster } from './monster.js';
-import { THEMES, PEOPLE, DEFAULT_CLIENT_ID } from './config.js';
+import { THEMES, THEME_NAMES, showTheme, PEOPLE, DEFAULT_CLIENT_ID } from './config.js';
 
-const THEME_NAMES = { bench: 'Bench radio' };
 const STEPS = 4;
 
 export function mount(root, { onDone } = {}) {
@@ -31,7 +30,7 @@ export function mount(root, { onDone } = {}) {
   function stepLook() {
     const cur = store.meta().theme;
     const tile = t => h('button', { type: 'button', class: 'tile', 'data-theme-tile': t, 'aria-pressed': String(cur === t),
-      onClick: () => { store.meta({ theme: t }); document.documentElement.dataset.theme = t; render(); } }, THEME_NAMES[t]);
+      onClick: () => { store.meta({ theme: t }); showTheme(t); render(); } }, THEME_NAMES[t]);
     const mail = id => h('label', {}, `${store.data().people[id].name} Gmail`,
       h('input', { type: 'email', value: store.data().people[id].email, placeholder: 'name@gmail.com', autocomplete: 'off',
         'aria-label': `${NAMES(id)} Gmail`,

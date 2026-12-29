@@ -2,11 +2,10 @@ import { h, toast, confirmSheet } from './util.js';
 import * as store from './store.js';
 import { PARTS, isOn, partPatch } from './partspure.js';
 import * as sync from './sync.js';
-import { THEMES, PEOPLE, DEFAULT_CLIENT_ID, APP_VERSION, pickClientId } from './config.js';
+import { THEMES, THEME_NAMES, showTheme, PEOPLE, DEFAULT_CLIENT_ID, APP_VERSION, pickClientId } from './config.js';
 import { monster } from './monster.js';
 import { openCalendarImport } from './calimport.js';
 
-const THEME_NAMES = { bench: 'Bench radio' };
 const NAMES = { manaswini: 'Manaswini', prajyot: 'Prajyot' };
 
 export function statusLabel() {
@@ -81,7 +80,7 @@ export function mount(root) {
       THEMES.length > 1 && h('div', { class: 'card' }, h('b', {}, 'Theme'),
         h('div', { class: 'chips' }, THEMES.map(t =>
           h('button', { type: 'button', 'aria-pressed': String(m.theme === t),
-            onClick: () => { store.meta({ theme: t }); document.documentElement.dataset.theme = t; render(true); } }, THEME_NAMES[t])))),
+            onClick: () => { store.meta({ theme: t }); showTheme(t); render(true); } }, THEME_NAMES[t])))),
       h('div', { class: 'card parts' }, h('b', {}, 'Parts you use'),
         h('p', { class: 'muted' }, 'Switch off what you do not need. It disappears from the app on this phone. Nothing is deleted.'),
         h('div', { class: 'rows' }, PARTS.map(([id, emoji, name]) => {

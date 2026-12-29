@@ -2,7 +2,7 @@ import * as store from './store.js';
 import * as sync from './sync.js';
 import { h, confirmSheet } from './util.js';
 import { monster, icons } from './monster.js';
-import { DEFAULT_CLIENT_ID, pickClientId, normTheme } from './config.js';
+import { DEFAULT_CLIENT_ID, pickClientId, normTheme, showTheme } from './config.js';
 
 const TABS = [['home', 'Home'], ['plan', 'Plan'], ['focus', 'Focus'], ['more', 'More']];
 const SCREENS = {
@@ -17,7 +17,7 @@ const app = document.getElementById('app');
 const applyTheme = () => {
   const t = normTheme(store.meta().theme);
   if (store.meta().theme !== t) store.meta({ theme: t });
-  document.documentElement.dataset.theme = t;
+  showTheme(t);
 };
 applyTheme();
 
