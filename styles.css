@@ -336,3 +336,55 @@ input:not([type=checkbox]),select,textarea{background:#CFCEC8;border:0;border-ra
 
 /* 1.0.25 polish: readable accent text on dark, month chips end in an ellipsis */
 .ev-chip{text-overflow:ellipsis}
+
+/* Herbarium plate (1.0.26): pale green paper, ink and plum, square corners, double-rule frames, serif headings */
+[data-theme=herbarium]{--bg:#E9EBDC;--surface:#F3F4E8;--ink:#26332A;--accent:#6B3A5B;--accent-ink:#6B3A5B;--on:#F3F4E8;--her:#4F7F6E;--him:#9A7B34;--both:#26332A;--pin:#6B3A5B;--line:#B7BBA2;--hi:#ffffff66;--bezel:#F3F4E8;--danger:#8E2B22;--r:0px;--r-ctl:0px;--f-display:'Instrument Serif',Georgia,serif;--f-body:'Libre Franklin','Helvetica Neue',Arial,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+[data-theme=herbarium] body::after{opacity:.2}
+[data-theme=herbarium] h1,[data-theme=herbarium] h2,[data-theme=herbarium] h3,[data-theme=herbarium] .big{font-weight:400;letter-spacing:0}
+[data-theme=herbarium] h1{font-size:36px;font-style:italic}[data-theme=herbarium] h2{font-size:25px}[data-theme=herbarium] h3{font-size:20px}
+[data-theme=herbarium] .chip,[data-theme=herbarium] .chips button,[data-theme=herbarium] .seg button{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:0}
+[data-theme=herbarium] .chips [aria-pressed=true]{background:var(--accent);color:var(--on);box-shadow:none}
+[data-theme=herbarium] .seg{background:transparent;box-shadow:inset 0 0 0 1px var(--ink);border-radius:0;padding:2px}
+[data-theme=herbarium] .seg button{background:transparent;box-shadow:none}
+[data-theme=herbarium] .seg [aria-pressed=true]{background:var(--accent);color:var(--on);box-shadow:none}
+[data-theme=herbarium] .card{background:var(--surface);border-radius:0;margin:1px 1px 14px;box-shadow:0 0 0 1px var(--ink),inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--line)}
+[data-theme=herbarium] .card .card{box-shadow:0 0 0 1px var(--line);margin:0 0 10px}
+[data-theme=herbarium] .btn{border-radius:0}
+[data-theme=herbarium] .primary{background:var(--accent);color:var(--on);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--accent)}
+[data-theme=herbarium] .primary:active{background:#52294a;box-shadow:0 0 0 2px var(--surface),0 0 0 3px #52294a}
+[data-theme=herbarium] .ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
+[data-theme=herbarium] .ghost:active{background:#26332a14}
+[data-theme=herbarium] .danger{color:var(--danger)}
+[data-theme=herbarium] input:not([type=checkbox]),[data-theme=herbarium] select,[data-theme=herbarium] textarea{background:var(--surface);border:0;border-radius:0;box-shadow:inset 0 0 0 1px var(--ink)}
+[data-theme=herbarium] .tabbar{border-radius:0;background:var(--bg);box-shadow:0 -1px 0 var(--ink),0 -4px 0 var(--bg),0 -5px 0 var(--ink)}
+[data-theme=herbarium] .tab{border-radius:0}
+[data-theme=herbarium] .tab[aria-current=page]{background:var(--accent);color:var(--on);box-shadow:none}
+[data-theme=herbarium] .tab[aria-current=page]::after{content:none}
+[data-theme=herbarium] .fab{border-radius:0;background:var(--accent);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--accent)}
+[data-theme=herbarium] .fab:active{background:#52294a;box-shadow:0 0 0 2px var(--surface),0 0 0 3px #52294a}
+[data-theme=herbarium] .backdrop{background:#26332a80}
+[data-theme=herbarium] .sheet{background:var(--bg);border-radius:0;box-shadow:0 -1px 0 var(--ink),0 -10px 30px #26332a40}
+[data-theme=herbarium] .toast{border-radius:0;background:var(--ink);color:var(--bg);box-shadow:none}
+[data-theme=herbarium] .countdown{background:var(--surface)}
+[data-theme=herbarium] .big{font-style:italic}
+[data-theme=herbarium] .cell{border-radius:0;box-shadow:inset 0 0 0 1px var(--line)}
+[data-theme=herbarium] .cell.today{box-shadow:inset 0 0 0 1px var(--ink),inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--ink)}
+[data-theme=herbarium] .tg{border-radius:0;margin:5px;background:var(--surface);box-shadow:0 0 0 1px var(--ink),inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--line)}
+[data-theme=herbarium] .ev{border-radius:0;border-left-width:2px;background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+[data-theme=herbarium] .now{height:2px;background:var(--pin)}
+[data-theme=herbarium] .now::before{left:0;top:-4px;width:10px;height:10px;border-radius:0;background:var(--pin);box-shadow:none}
+[data-theme=herbarium] .now::after{content:none}
+[data-theme=herbarium] .todo input,[data-theme=herbarium] .tcheck{width:22px;height:22px;border-radius:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--ink);transition:none}
+[data-theme=herbarium] .todo input::before,[data-theme=herbarium] .tcheck::before{top:4px;left:4px;width:14px;height:14px;border-radius:0;background:var(--accent);box-shadow:none;opacity:0;transition:opacity .12s}
+[data-theme=herbarium] .todo input::after,[data-theme=herbarium] .tcheck::after{inset:-11px}
+[data-theme=herbarium] .todo input:checked{background:var(--surface)}
+[data-theme=herbarium] .todo input:checked::before{left:4px;background:var(--accent);opacity:1}
+[data-theme=herbarium] .switch{border-radius:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--ink)}
+[data-theme=herbarium] .switch i{background:var(--ink);box-shadow:none;border-radius:0}
+[data-theme=herbarium] .switch[aria-checked=true]{background:var(--accent)}
+[data-theme=herbarium] .switch[aria-checked=true] i{background:var(--on)}
+[data-theme=herbarium] .wd{border-radius:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--ink)}
+[data-theme=herbarium] .wd[aria-pressed=true]{background:var(--accent);color:var(--on);box-shadow:none}
+[data-theme=herbarium] .badge,[data-theme=herbarium] .tile-icon,[data-theme=herbarium] .tile-link,[data-theme=herbarium] .tile{border-radius:0}
+[data-theme=herbarium] .rnow .rpin::before{border-radius:0;width:9px;height:9px;top:-4px}
+[data-theme=herbarium] .rev[data-state=live] .grow::after{background:var(--accent)}

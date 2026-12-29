@@ -2,6 +2,9 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.26
+- **Third look: Herbarium plate.** Pale green paper with ink and plum, square corners, double-rule frames on cards, Instrument Serif headings (italic on the page title), Libre Franklin text and JetBrains Mono times. The now marker is plum, a done to-do fills its box with a plum square, and nothing in it is orange. It sits beside Bench radio and Library lamp in the theme picker.
+
 ## 1.0.25
 - **Polish.** In Library lamp, text that used the ribbon red (the Back link, "Open the full day", day numbers, "in 3 days") was hard to read on the dark green; it now uses a lighter rose (new `--accent-ink`). Buttons and the ribbon keep the true red. Event chips in the Month grid now end in an ellipsis instead of being cut off.
 
