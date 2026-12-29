@@ -203,3 +203,16 @@ input:not([type=checkbox]),select,textarea{width:100%;min-width:0;min-height:44p
 .more .tiles{grid-template-columns:repeat(3,1fr);gap:8px}.more .tile-link{padding:14px 4px}
 .more .tile-icon{width:52px;height:52px;font-size:28px}.more .tile-label{font-size:12.5px}
 .lists .linkbtn{background:none;padding:0;font:inherit}
+
+/* Calm corner */
+.breathe{justify-self:center;margin:2px auto 6px;display:block}
+.calm{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:1fr auto auto;justify-items:center;align-items:center;gap:10px;padding:24px 24px calc(env(safe-area-inset-bottom) + 28px);background:var(--bg);animation:fadein .5s ease}
+.calm.out{opacity:0;transition:opacity .2s}
+.calm-stage{position:relative;width:min(72vw,300px);aspect-ratio:1;display:grid;place-items:center}
+.calm-circle{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 35%,var(--surface)),color-mix(in srgb,var(--accent) 70%,var(--surface)));box-shadow:0 0 60px -10px var(--accent);transition-property:transform;transition-timing-function:ease-in-out}
+.calm-text{position:relative;text-align:center;color:var(--ink)}
+.calm-word{font-family:var(--serif,inherit);font-size:1.4rem;font-weight:700}
+.calm-count{font-size:2.2rem;font-weight:800;opacity:.9}
+.calm-rounds{margin:0;text-align:center;min-height:1.4em}
+.calm-done{min-width:160px}
+@keyframes fadein{from{opacity:0}to{opacity:1}}

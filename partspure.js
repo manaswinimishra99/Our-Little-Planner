@@ -1,6 +1,6 @@
 // "Parts you use": which optional parts this phone shows. Pure.
 export const PARTS = [['habits', '🌱', 'Habits'], ['journal', '📝', 'Journal and mood'], ['goals', '🎯', 'Goals'],
-  ['board', '🖼️', 'Vision board'], ['gratitude', '💌', 'Weekend gratitude'], ['lists', '🛒', 'Shared lists'], ['walker', '🐧', 'Walking penguin']];
+  ['board', '🖼️', 'Vision board'], ['gratitude', '💌', 'Weekend gratitude'], ['lists', '🛒', 'Shared lists'], ['calm', '🌿', 'Calm corner'], ['walker', '🐧', 'Walking penguin']];
 const LIFE = ['habits', 'journal', 'goals', 'board'];
 
 // off only when the saved value is exactly false; anything else counts as on

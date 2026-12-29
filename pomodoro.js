@@ -4,6 +4,8 @@ import * as audio from './audio.js';
 import { mushroom } from './monster.js';
 import { today, ymd, startOfWeek, addDays, fmtTime, fmt } from './dates.js';
 import { celebrate } from './walker.js';
+import { isOn } from './partspure.js';
+import { openCalm } from './calm.js';
 
 const KEY = 'olp.timer';
 const CIRC = 2 * Math.PI * 44;
@@ -196,7 +198,9 @@ export function mount(root) {
     clock = arc = label = null;
     root.replaceChildren(h('div', { class: 'screen focus' },
       h('div', { class: 'center' }, h('div', { html: mushroom(110, 'bob') }), h('h1', {}, 'Focus time')),
-      st.status === 'idle' ? idleCard() : runningCard(), logCard()));
+      st.status === 'idle' ? idleCard() : runningCard(),
+      st.status === 'idle' && isOn(store.meta(), 'calm') && h('button', { type: 'button', class: 'btn ghost breathe', onClick: openCalm }, '🌿 Breathe for a moment'),
+      logCard()));
   }
 
   const off = (fn => (listeners.add(fn), () => listeners.delete(fn)))(type => type === 'tick' ? paint() : render());

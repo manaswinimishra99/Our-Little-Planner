@@ -2,6 +2,9 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.20
+- **Calm corner.** A quiet "Breathe for a moment" button under the timer on Focus (only when no session is running). It opens a full-screen breathing circle with box breathing, four seconds each for in, hold, out and hold. It runs until you tap Done (or press Escape). Silent, no vibration. It has its own **Calm corner** switch in Parts you use.
+
 ## 1.0.19
 - **Editing an event on a phone works.** The editor opened and then closed straight away, because the phone's follow-up "click" after a tap landed on the dark area behind the sheet. A sheet now ignores taps on that area for the first moment after it opens.
 
