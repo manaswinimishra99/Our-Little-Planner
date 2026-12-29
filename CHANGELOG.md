@@ -2,6 +2,9 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.25
+- **Polish.** In Library lamp, text that used the ribbon red (the Back link, "Open the full day", day numbers, "in 3 days") was hard to read on the dark green; it now uses a lighter rose (new `--accent-ink`). Buttons and the ribbon keep the true red. Event chips in the Month grid now end in an ellipsis instead of being cut off.
+
 ## 1.0.24
 - **Second look: Library lamp.** A dark green-felt theme with parchment ink, EB Garamond headings, Source Serif 4 text and Cutive Mono times. 4px corners, letterpress headings, a red ribbon as the current-time marker, and a ribbon that drops into the box when a to-do is done. Nothing in it is orange.
 - The theme picker is back in Settings and in the welcome steps, now with Bench radio and Library lamp. The browser bar colour follows the theme, and a saved Library lamp loads without a flash of the light look.
