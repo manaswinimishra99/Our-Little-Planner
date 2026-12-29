@@ -2,6 +2,9 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.27
+- **Fourth look: Kintsugi lacquer.** Dark plum lacquer with gold hairlines. Gilda Display headings, Jost text and Red Hat Mono times. Buttons and selected states are outlined in gold instead of filled, the add button is a round gold ring, and the now marker is a gold line with a small glowing dot. A done to-do gets a gold seam across its box, like a mended crack. Nothing is orange. All four mock-up looks are now in the app.
+
 ## 1.0.26
 - **Third look: Herbarium plate.** Pale green paper with ink and plum, square corners, double-rule frames on cards, Instrument Serif headings (italic on the page title), Libre Franklin text and JetBrains Mono times. The now marker is plum, a done to-do fills its box with a plum square, and nothing in it is orange. It sits beside Bench radio and Library lamp in the theme picker.
 

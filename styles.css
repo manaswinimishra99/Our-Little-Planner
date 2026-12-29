@@ -388,3 +388,54 @@ input:not([type=checkbox]),select,textarea{background:#CFCEC8;border:0;border-ra
 [data-theme=herbarium] .badge,[data-theme=herbarium] .tile-icon,[data-theme=herbarium] .tile-link,[data-theme=herbarium] .tile{border-radius:0}
 [data-theme=herbarium] .rnow .rpin::before{border-radius:0;width:9px;height:9px;top:-4px}
 [data-theme=herbarium] .rev[data-state=live] .grow::after{background:var(--accent)}
+
+/* Kintsugi lacquer (1.0.27): dark plum lacquer, gold hairlines, outlined gold controls, Gilda Display headings */
+[data-theme=kintsugi]{--bg:#1A1316;--surface:#261C20;--ink:#EFE7E1;--accent:#D7B56D;--accent-ink:#D7B56D;--on:#1A1316;--her:#B68E9A;--him:#7D9AAE;--both:#D7B56D;--pin:#D7B56D;--line:#3B2E33;--hi:#ffffff0d;--bezel:#261C20;--danger:#E58F98;--r:10px;--r-ctl:10px;--gold-line:color-mix(in srgb,#D7B56D 30%,transparent);--f-display:'Gilda Display',Georgia,serif;--f-body:'Jost','Helvetica Neue',Arial,sans-serif;--f-mono:'Red Hat Mono',ui-monospace,monospace;color-scheme:dark}
+[data-theme=kintsugi] body::after{opacity:.1}
+[data-theme=kintsugi] h1,[data-theme=kintsugi] h2,[data-theme=kintsugi] h3,[data-theme=kintsugi] .big{font-weight:400;letter-spacing:.01em}
+[data-theme=kintsugi] h1{font-size:34px}[data-theme=kintsugi] h2{font-size:22px}
+[data-theme=kintsugi] .chip,[data-theme=kintsugi] .chips button,[data-theme=kintsugi] .seg button{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:10px}
+[data-theme=kintsugi] .chips [aria-pressed=true]{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-theme=kintsugi] .seg{background:transparent;box-shadow:inset 0 0 0 1px var(--gold-line);border-radius:10px}
+[data-theme=kintsugi] .seg button{background:transparent;box-shadow:none}
+[data-theme=kintsugi] .seg [aria-pressed=true]{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-theme=kintsugi] .card{background:var(--surface);border-radius:10px;margin:0 0 14px;box-shadow:inset 0 1px 0 #ffffff0d,0 0 0 1px color-mix(in srgb,#D7B56D 22%,var(--line))}
+[data-theme=kintsugi] .card .card{box-shadow:0 0 0 1px var(--line);margin:0 0 10px}
+[data-theme=kintsugi] .btn{border-radius:10px}
+[data-theme=kintsugi] .primary{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-theme=kintsugi] .primary:active{background:#d7b56d1f;box-shadow:inset 0 0 0 1px var(--accent)}
+[data-theme=kintsugi] .ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+[data-theme=kintsugi] .ghost:active{background:#ffffff10}
+[data-theme=kintsugi] .danger{color:var(--danger)}
+[data-theme=kintsugi] input:not([type=checkbox]),[data-theme=kintsugi] select,[data-theme=kintsugi] textarea{background:#140e11;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+[data-theme=kintsugi] .tabbar{border-radius:10px;background:var(--surface);box-shadow:0 0 0 1px var(--gold-line),0 10px 24px #0006}
+[data-theme=kintsugi] .tab{border-radius:10px}
+[data-theme=kintsugi] .tab[aria-current=page]{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--gold-line)}
+[data-theme=kintsugi] .tab[aria-current=page]::after{content:"";background:var(--accent);width:4px;height:4px;border-radius:50%}
+[data-theme=kintsugi] .fab{border-radius:50%;background:#1A1316;color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 0 4px var(--surface),0 0 18px #d7b56d33}
+[data-theme=kintsugi] .fab:active{background:#261c20}
+[data-theme=kintsugi] .backdrop{background:#000000a0}
+[data-theme=kintsugi] .sheet{background:var(--bg);border-radius:16px 16px 0 0;box-shadow:0 -10px 30px #000a,0 0 0 1px var(--gold-line)}
+[data-theme=kintsugi] .toast{border-radius:10px;background:var(--ink);color:var(--bg);box-shadow:0 6px 14px #0006}
+[data-theme=kintsugi] .countdown{background:var(--surface)}
+[data-theme=kintsugi] .cell{border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
+[data-theme=kintsugi] .cell.today{box-shadow:inset 0 0 0 1px var(--accent)}
+[data-theme=kintsugi] .tg{border-radius:10px;margin:5px;background:var(--surface);box-shadow:0 0 0 1px color-mix(in srgb,#D7B56D 22%,var(--line))}
+[data-theme=kintsugi] .ev{border-radius:6px;border-left-width:2px;background:color-mix(in srgb,var(--c) 22%,var(--surface))}
+[data-theme=kintsugi] .now{height:1px;background:var(--pin)}
+[data-theme=kintsugi] .now::before{left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--pin);box-shadow:0 0 10px #d7b56d66}
+[data-theme=kintsugi] .now::after{content:none}
+[data-theme=kintsugi] .todo input,[data-theme=kintsugi] .tcheck{width:22px;height:22px;border-radius:5px;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 60%,transparent);transition:background .12s}
+[data-theme=kintsugi] .todo input::before,[data-theme=kintsugi] .tcheck::before{top:10px;left:3px;width:16px;height:1.5px;border-radius:1px;background:var(--accent);box-shadow:0 0 6px #d7b56d80;transform:rotate(-38deg);opacity:0;transition:opacity .12s}
+[data-theme=kintsugi] .todo input::after,[data-theme=kintsugi] .tcheck::after{inset:-11px}
+[data-theme=kintsugi] .todo input:checked{background:#d7b56d1f;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent)}
+[data-theme=kintsugi] .todo input:checked::before{left:3px;background:var(--accent);opacity:1}
+[data-theme=kintsugi] .switch{border-radius:12px;background:#140e11;box-shadow:inset 0 0 0 1px var(--line)}
+[data-theme=kintsugi] .switch i{background:var(--ink);box-shadow:none}
+[data-theme=kintsugi] .switch[aria-checked=true]{background:#d7b56d33;box-shadow:inset 0 0 0 1px var(--accent)}
+[data-theme=kintsugi] .switch[aria-checked=true] i{background:var(--accent)}
+[data-theme=kintsugi] .wd{border-radius:10px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+[data-theme=kintsugi] .wd[aria-pressed=true]{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-theme=kintsugi] .badge,[data-theme=kintsugi] .tile-icon,[data-theme=kintsugi] .tile-link,[data-theme=kintsugi] .tile{border-radius:10px}
+[data-theme=kintsugi] .rnow .rpin::before{border-radius:50%;width:9px;height:9px;top:-4px}
+[data-theme=kintsugi] .rev[data-state=live] .grow::after{background:var(--accent)}
