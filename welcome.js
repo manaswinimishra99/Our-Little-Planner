@@ -4,7 +4,7 @@ import * as sync from './sync.js';
 import { monster } from './monster.js';
 import { THEMES, PEOPLE, DEFAULT_CLIENT_ID } from './config.js';
 
-const THEME_NAMES = { cream: 'Cream', blush: 'Blush', night: 'Night', winter: 'Winter' };
+const THEME_NAMES = { bench: 'Bench radio' };
 const STEPS = 4;
 
 export function mount(root, { onDone } = {}) {
@@ -36,7 +36,8 @@ export function mount(root, { onDone } = {}) {
       h('input', { type: 'email', value: store.data().people[id].email, placeholder: 'name@gmail.com', autocomplete: 'off',
         'aria-label': `${NAMES(id)} Gmail`,
         onChange: e => store.setPerson(id, { email: e.target.value.trim() }) }));
-    return [h('h1', {}, 'Pick your look'), h('div', { class: 'tiles' }, THEMES.map(tile)),
+    const pick = THEMES.length > 1;
+    return [h('h1', {}, pick ? 'Pick your look' : 'Your Gmail addresses'), pick && h('div', { class: 'tiles' }, THEMES.map(tile)),
       h('p', { class: 'muted' }, 'Gmail addresses are optional now, you can add them later.'),
       PEOPLE.map(mail), h('div', { class: 'row' }, back(), next())];
   }

@@ -112,3 +112,7 @@ Planned, not built yet:
 Built since the first release: Google Calendar import (1.0.9), Life planner and Weekend gratitude (1.0.11). Their data lives in the collections `habits`, `habitLogs` (id is `habit|date|person`), `journal` (id `person|date`), `goals`, `board`, `gratitude` (id `person|saturday`) and `prefs`. The store keeps any collection it does not recognise, so an older phone never deletes newer data.
 
 Keep the code ready for these: new collections go into the same JSON document with their own `updatedAt` and tombstones, and a bump of `DATA_SCHEMA` only when old copies could not read the new shape.
+
+
+## Look (1.0.22)
+One theme, `bench` (Bench radio). Tokens live at the top of `styles.css` (`--bg --surface --ink --accent --pin --line --hi --bezel --danger --r --r-ctl --f-*`). `--accent` is ink on purpose: orange (`--pin`) is reserved for the current-time pin (`.now`). The component skin is the last block of `styles.css`. `config.js` `normTheme()` maps any older saved theme to `bench`; adding a second theme later only needs a new `[data-theme=...]` token block, a name in `THEMES`, and the picker will reappear.

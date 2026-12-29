@@ -56,3 +56,8 @@ Ruling: box 4-4-4-4, Breathe button on Focus idle only, until Done, silent (all 
 1.0.21: day peek (peek.js, util.sheet {top}), Week view removed; tests RED first (week tab, peek x9 incl. real touch)
 Ruling: peek reuses util.sheet so the ghost-click guard and Escape/close come free; editors return to Month, not back to the peek
 Ruling: old test 'tap day opens Day view' replaced; drag-across-days test deleted with Week
+1.0.22: Bench radio theme replaces Cream/Blush/Night/Winter (user: 'Replace all four', 'Full look'); tests RED first (theme_logic x2, test_theme_bench x10)
+Ruling: --accent is ink, orange only as --pin on .now (design rule: single orange indicator)
+Ruling: theme picker hidden while THEMES has one entry; welcome step 3 retitled 'Your Gmail addresses'
+Ruling: Home keeps its Today card layout, ruled-scale timeline on Home is not part of this version
+Ruling: removed Caveat handwriting font and winter snow; quotes and board words use Hanken Grotesk

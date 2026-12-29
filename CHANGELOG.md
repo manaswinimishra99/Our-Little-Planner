@@ -2,6 +2,10 @@
 
 Version numbers are `APP_VERSION` in `config.js` and `CACHE` in `sw.js`. Keep them the same.
 
+## 1.0.22
+- **New look: Bench radio.** The four old themes (Cream, Blush, Night, Winter) are replaced by one: warm grey surfaces, recessed bezels, raised controls with a lit top edge and a dark bottom edge, a fine speckled grain, and three fonts (Schibsted Grotesk, Hanken Grotesk, DM Mono). To-do checks are flip toggles. The only orange anywhere is the pin that marks the current time on the Day view.
+- Anyone who had picked an older theme is moved to Bench radio automatically. The theme picker is hidden in Settings and in the welcome steps while there is only one look.
+
 ## 1.0.21
 - **Tap a date to peek.** In Month view, tapping a date now opens a small panel from the top. It lists the day's events (with times), to-dos (tick them right there) and special dates, then offers **+ Event**, **+ To-do** and **+ Special date** for that day, plus **Open the full day**. Close it with ✕, Escape or a tap outside.
 - **The Week view is gone.** Plan now has Month and Day. Saved events and to-dos are unaffected.

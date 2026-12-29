@@ -6,7 +6,7 @@ import { THEMES, PEOPLE, DEFAULT_CLIENT_ID, APP_VERSION, pickClientId } from './
 import { monster } from './monster.js';
 import { openCalendarImport } from './calimport.js';
 
-const THEME_NAMES = { cream: 'Cream', blush: 'Blush', night: 'Night', winter: 'Winter' };
+const THEME_NAMES = { bench: 'Bench radio' };
 const NAMES = { manaswini: 'Manaswini', prajyot: 'Prajyot' };
 
 export function statusLabel() {
@@ -78,7 +78,7 @@ export function mount(root) {
         h('div', { class: 'chips' }, PEOPLE.map(id =>
           h('button', { type: 'button', 'aria-pressed': String(m.me === id), onClick: () => { store.meta({ me: id }); render(true); } },
             store.data().people[id].name)))),
-      h('div', { class: 'card' }, h('b', {}, 'Theme'),
+      THEMES.length > 1 && h('div', { class: 'card' }, h('b', {}, 'Theme'),
         h('div', { class: 'chips' }, THEMES.map(t =>
           h('button', { type: 'button', 'aria-pressed': String(m.theme === t),
             onClick: () => { store.meta({ theme: t }); document.documentElement.dataset.theme = t; render(true); } }, THEME_NAMES[t])))),
